@@ -25,8 +25,75 @@ interface SeasonPropsLayerProps {
 const AUTUMN_LEAF_PILES = [305, 1340, 2190];
 const WINTER_DECO_SNOWMEN = [
   { id: 'deco-snow-1', localX: 1180, hatColor: '#7c3c4c', scarfColor: '#3a6b8c' },
-  { id: 'deco-snow-2', localX: 2220, hatColor: '#3e5e56', scarfColor: '#c95c3c' },
+  { id: 'deco-snow-2', localX: 2500, hatColor: '#3e5e56', scarfColor: '#c95c3c' },
 ];
+
+function SpringEaselProp() {
+  return (
+    <svg width="112" height="128" viewBox="0 0 112 128" aria-label="Giá vẽ tranh màu nước mùa xuân">
+      <ellipse cx="56" cy="120" rx="40" ry="6" fill="rgba(56, 38, 42, 0.2)" />
+      {/* Wooden tripod legs */}
+      <line x1="56" y1="22" x2="22" y2="118" stroke="#855b38" strokeWidth="6" strokeLinecap="round" />
+      <line x1="56" y1="22" x2="90" y2="118" stroke="#754e2e" strokeWidth="6" strokeLinecap="round" />
+      <line x1="56" y1="22" x2="56" y2="116" stroke="#634126" strokeWidth="4.5" strokeLinecap="round" />
+      {/* Top wooden clasp */}
+      <rect x="46" y="16" width="20" height="8" rx="2" fill="#a67448" stroke="#5e3e23" strokeWidth="1.4" />
+      {/* Framed cream watercolor canvas showing a mini sakura sketch */}
+      <rect x="24" y="26" width="64" height="52" rx="3" fill="#fbf6ed" stroke="#8a623f" strokeWidth="3.2" />
+      <rect x="28" y="30" width="56" height="24" fill="#d8eaf8" />
+      <rect x="28" y="54" width="56" height="20" fill="#a9d3ec" />
+      <circle cx="42" cy="46" r="10" fill="#f7a9c2" />
+      <circle cx="72" cy="44" r="9" fill="#fbd6e3" />
+      {/* Horizontal easel ledge & small wooden stool */}
+      <rect x="18" y="77" width="76" height="7" rx="2.5" fill="#a67448" stroke="#5e3e23" strokeWidth="1.4" />
+      <rect x="78" y="96" width="22" height="5" rx="2" fill="#9c6c42" />
+      <line x1="82" y1="101" x2="80" y2="118" stroke="#6e4a2e" strokeWidth="2.8" strokeLinecap="round" />
+      <line x1="96" y1="101" x2="98" y2="118" stroke="#6e4a2e" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function WinterBonfireProp({ isWarmGlow }: { isWarmGlow: boolean }) {
+  return (
+    <svg width="152" height="114" viewBox="0 0 152 114" aria-label="Bếp lửa trại ấm áp mùa đông">
+      {/* Warm golden glow melting the snow softly around the stone ring */}
+      <ellipse
+        cx="76"
+        cy="96"
+        rx="68"
+        ry="15"
+        fill={isWarmGlow ? 'rgba(255, 168, 72, 0.44)' : 'rgba(255, 168, 72, 0.28)'}
+      />
+      {/* Left & right snow-dusted log seats */}
+      <rect x="6" y="80" width="32" height="14" rx="6" fill="#6b462b" stroke="#422916" strokeWidth="1.4" />
+      <path d="M8 80 Q22 76 36 80 Z" fill="#f2f7fc" />
+      <rect x="114" y="80" width="32" height="14" rx="6" fill="#6b462b" stroke="#422916" strokeWidth="1.4" />
+      <path d="M116 80 Q130 76 144 80 Z" fill="#f2f7fc" />
+
+      {/* Crossed firewood logs */}
+      <rect x="52" y="80" width="48" height="8" rx="4" fill="#5e3b22" transform="rotate(-12 76 84)" />
+      <rect x="52" y="80" width="48" height="8" rx="4" fill="#4f301b" transform="rotate(12 76 84)" />
+      {/* Flickering flames */}
+      <path d="M76 30 Q98 58 92 84 Q76 90 60 84 Q54 58 76 30 Z" fill="#eb6123" />
+      <path d="M76 44 Q90 64 86 83 Q76 88 66 83 Q62 64 76 44 Z" fill="#f7a02e" />
+      <path d="M76 58 Q84 72 81 83 Q76 86 71 83 Q68 72 76 58 Z" fill="#fff1a6" />
+
+      {/* Stone ring */}
+      {[48, 60, 76, 92, 104].map((sx, idx) => (
+        <ellipse
+          key={sx}
+          cx={sx}
+          cy={idx === 2 ? 96 : idx === 1 || idx === 3 ? 94 : 90}
+          rx="9"
+          ry="5.5"
+          fill={idx % 2 === 0 ? '#7c8794' : '#65707d'}
+          stroke="#434c57"
+          strokeWidth="1.2"
+        />
+      ))}
+    </svg>
+  );
+}
 
 function getWrappedDelta(targetX: number, centerX: number): number {
   let diff = (targetX - centerX) % TOTAL_WORLD_LENGTH;
@@ -77,14 +144,22 @@ function SpringFlowerCart() {
       {/* Cart wooden body */}
       <rect x="20" y="92" width="110" height="34" rx="6" fill="#fff6f0" stroke="#c99f86" strokeWidth="2" />
       <rect x="16" y="88" width="118" height="7" rx="3" fill="#d9a67f" />
-      <text x="43" y="114" fontSize="9.5" fontWeight="700" fill="#d66b8c" letterSpacing="0.8">
+      <text
+        x="75"
+        y="108.5"
+        textAnchor="middle"
+        fontSize="9.6"
+        fontWeight="700"
+        fill="#d66b8c"
+        letterSpacing="1.1"
+      >
         FLOWERS
       </text>
       {/* Wheels */}
       {[42, 108].map((wx) => (
         <g key={wx}>
-          <circle cx={wx} cy="126" r="13" fill="#8b6240" stroke="#5e3f28" strokeWidth="2.5" />
-          <circle cx={wx} cy="126" r="6.5" fill="#fff6f0" />
+          <circle cx={wx} cy="127" r="11.5" fill="#8b6240" stroke="#5e3f28" strokeWidth="2.4" />
+          <circle cx={wx} cy="127" r="5.5" fill="#fff6f0" />
         </g>
       ))}
     </svg>
@@ -129,6 +204,52 @@ export function SummerShelterRoof({ isWarmGlow }: { isWarmGlow: boolean }) {
       <polygon points="18,68 107,18 196,68" fill="#946846" />
       <path d="M40 56 H174 M60 44 H154 M80 32 H134" stroke="#6b482d" strokeWidth="1.6" opacity="0.55" />
       <rect x="2" y="66" width="210" height="8" rx="3" fill="#5e3e27" />
+    </svg>
+  );
+}
+
+function PromenadeFishingPier() {
+  return (
+    <svg
+      width="380"
+      height="96"
+      viewBox="0 0 380 96"
+      style={{ overflow: 'visible', display: 'block' }}
+      aria-hidden="true"
+    >
+      {/* Wooden pilings driven straight down into the BLUE river water + water ripple ellipses strictly on river water */}
+      {[42, 126, 254, 338].map((px) => (
+        <g key={px}>
+          <rect x={px - 6} y="52" width="12" height="38" rx="2" fill="#634024" stroke="#422916" strokeWidth="1.2" />
+          <ellipse cx={px} cy="88" rx="18" ry="3.2" fill="none" stroke="rgba(255,255,255,0.68)" strokeWidth="1.3" />
+        </g>
+      ))}
+      {/* Dry wooden approach boardwalk connecting pier smoothly down over the stone river wall to the lawn (NO water ripples!) */}
+      <g>
+        <rect x="160" y="54" width="60" height="64" fill="#9c6c42" stroke="#5c3b20" strokeWidth="1.5" />
+        <line x1="160" y1="64" x2="220" y2="64" stroke="#6d4729" strokeWidth="1.2" opacity="0.65" />
+        <line x1="160" y1="74" x2="220" y2="74" stroke="#6d4729" strokeWidth="1.2" opacity="0.65" />
+        <line x1="160" y1="84" x2="220" y2="84" stroke="#6d4729" strokeWidth="1.2" opacity="0.65" />
+        <line x1="160" y1="94" x2="220" y2="94" stroke="#6d4729" strokeWidth="1.2" opacity="0.65" />
+        <line x1="160" y1="104" x2="220" y2="104" stroke="#6d4729" strokeWidth="1.2" opacity="0.65" />
+        <line x1="160" y1="112" x2="220" y2="112" stroke="#6d4729" strokeWidth="1.2" opacity="0.65" />
+        {/* Dry timber curb posts along approach ramp */}
+        <rect x="155" y="52" width="7" height="68" rx="1.5" fill="#734b2b" />
+        <rect x="218" y="52" width="7" height="68" rx="1.5" fill="#734b2b" />
+      </g>
+      {/* Low rustic side & far-side railing posts */}
+      {[24, 190, 356].map((rx) => (
+        <rect key={rx} x={rx - 3.5} y="18" width="7" height="26" rx="1.5" fill="#784f2e" />
+      ))}
+      <line x1="24" y1="23" x2="356" y2="23" stroke="#a67448" strokeWidth="3.2" strokeLinecap="round" />
+      {/* Wooden plank deck surface over the river (exact top surface at y = 38) */}
+      <rect x="14" y="38" width="352" height="18" rx="3" fill="#a8764a" stroke="#5c3b20" strokeWidth="1.8" />
+      <line x1="16" y1="44" x2="364" y2="44" stroke="#855a34" strokeWidth="1.3" />
+      <line x1="16" y1="50" x2="364" y2="50" stroke="#c99a6c" strokeWidth="1.2" opacity="0.6" />
+      {/* Plank seams */}
+      {[56, 98, 140, 182, 224, 266, 308, 350].map((sx) => (
+        <line key={sx} x1={sx} y1="38" x2={sx} y2="56" stroke="#6d4729" strokeWidth="1.1" opacity="0.55" />
+      ))}
     </svg>
   );
 }
@@ -480,19 +601,27 @@ function SummerCart({ isWarmGlow }: { isWarmGlow: boolean }) {
         <circle cx="9" cy="2" r="3.5" fill="#fff9eb" />
       </g>
 
-      <rect x="24" y="94" width="90" height="32" rx="6" fill="#fff5e6" stroke="#c49a6c" strokeWidth="2" />
-      <rect x="24" y="94" width="90" height="9" rx="4" fill="#58b8a8" />
+      <rect x="24" y="94" width="90" height="33" rx="6" fill="#fff5e6" stroke="#c49a6c" strokeWidth="2" />
+      <rect x="24" y="94" width="90" height="6" rx="3" fill="#58b8a8" />
       <rect x="20" y="90" width="98" height="6" rx="3" fill="#d9a673" />
-      <text x="41" y="117" fontSize="9.5" fontWeight="700" fill="#c96b59" letterSpacing="0.8">
+      <text
+        x="69"
+        y="110.5"
+        textAnchor="middle"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="#c96b59"
+        letterSpacing="1"
+      >
         GELATO
       </text>
       <path d="M114 100 L128 96" stroke="#8b6240" strokeWidth="3.5" strokeLinecap="round" />
 
       {[42, 96].map((wx) => (
         <g key={wx}>
-          <circle cx={wx} cy="126" r="13" fill="#8b6240" stroke="#5e3f28" strokeWidth="2.5" />
-          <circle cx={wx} cy="126" r="7" fill="#fff5e6" />
-          <circle cx={wx} cy="126" r="2.5" fill="#5e3f28" />
+          <circle cx={wx} cy="127" r="11.5" fill="#8b6240" stroke="#5e3f28" strokeWidth="2.4" />
+          <circle cx={wx} cy="127" r="6" fill="#fff5e6" />
+          <circle cx={wx} cy="127" r="2.2" fill="#5e3f28" />
         </g>
       ))}
     </svg>
@@ -803,7 +932,7 @@ export function SeasonProps({
         );
       })()}
 
-      {/* Summer NPC Fishing Friend + 2 extra weekend anglers along the riverside railing */}
+      {/* Summer Wooden Fishing Pier anchored directly over the blue river with dry wooden boardwalk connecting to the lawn */}
       {(() => {
         const segIdx = SEASON_ORDER.indexOf('summer');
         const act = SEASON_ACTIVITIES.summer.find((a) => a.kind === 'fishing')!;
@@ -811,11 +940,17 @@ export function SeasonProps({
         const delta = getWrappedDelta(fishWorldX, worldX);
         if (Math.abs(delta) > viewBuffer) return null;
         return (
-          <>
-            <div className={`${styles.propItem} ${styles.fishingNpcProp}`} style={{ left: `calc(44% + ${delta - 110}px)` }}>
+          <div
+            className={`${styles.propItem} ${styles.fishingPierAssembly}`}
+            style={{ left: `calc(44% + ${delta}px)` }}
+          >
+            <PromenadeFishingPier />
+
+            {/* 3 Anglers nested inside the pier assembly so stool legs stay locked to the wooden deck surface (y = 38) at every screen height */}
+            <div className={styles.pierAnglerLeft}>
               <ExtraShoreAngler time={time} hatColor="#466b96" shirtColor="#d9e8f5" seed={1.2} />
             </div>
-            <div className={`${styles.propItem} ${styles.fishingNpcProp}`} style={{ left: `calc(44% + ${delta}px)` }}>
+            <div className={styles.pierAnglerCenter}>
               <button
                 type="button"
                 className={styles.propButton}
@@ -827,15 +962,15 @@ export function SeasonProps({
                     activityKind: 'fishing',
                   })
                 }
-                aria-label="Câu cá cùng bạn bên hồ"
+                aria-label="Câu cá cùng bạn bên bến cầu gỗ"
               >
                 <SummerFishingNpc time={time} />
               </button>
             </div>
-            <div className={`${styles.propItem} ${styles.fishingNpcProp}`} style={{ left: `calc(44% + ${delta + 115}px)` }}>
+            <div className={styles.pierAnglerRight}>
               <ExtraShoreAngler time={time} hatColor="#6e8c58" shirtColor="#f5ebd6" seed={2.7} />
             </div>
-          </>
+          </div>
         );
       })()}
 
@@ -997,6 +1132,64 @@ export function SeasonProps({
               aria-label="Mua Cacao nóng và Bánh quế"
             >
               <WinterCocoaCart isWarmGlow={isWarmGlow} />
+            </button>
+          </div>
+        );
+      })()}
+
+      {/* Spring Watercolor Easel */}
+      {(() => {
+        const segIdx = SEASON_ORDER.indexOf('spring');
+        const act = SEASON_ACTIVITIES.spring.find((a) => a.kind === 'easel');
+        if (!act) return null;
+        const easelWorldX = segIdx * SEASON_LENGTH + act.localX;
+        const delta = getWrappedDelta(easelWorldX, worldX);
+        if (Math.abs(delta) > viewBuffer) return null;
+        return (
+          <div className={`${styles.propItem} ${styles.cartProp}`} style={{ left: `calc(44% + ${delta}px)` }}>
+            <button
+              type="button"
+              className={styles.propButton}
+              onClick={() =>
+                onInteractActivity({
+                  id: 'spring-easel',
+                  type: 'activity',
+                  worldX: easelWorldX,
+                  activityKind: 'easel',
+                })
+              }
+              aria-label="Vẽ tranh màu nước mùa xuân"
+            >
+              <SpringEaselProp />
+            </button>
+          </div>
+        );
+      })()}
+
+      {/* Winter Cozy Lakeside Bonfire */}
+      {(() => {
+        const segIdx = SEASON_ORDER.indexOf('winter');
+        const act = SEASON_ACTIVITIES.winter.find((a) => a.kind === 'bonfire');
+        if (!act) return null;
+        const bonfireWorldX = segIdx * SEASON_LENGTH + act.localX;
+        const delta = getWrappedDelta(bonfireWorldX, worldX);
+        if (Math.abs(delta) > viewBuffer) return null;
+        return (
+          <div className={`${styles.propItem} ${styles.cartProp}`} style={{ left: `calc(44% + ${delta}px)` }}>
+            <button
+              type="button"
+              className={styles.propButton}
+              onClick={() =>
+                onInteractActivity({
+                  id: 'winter-bonfire',
+                  type: 'activity',
+                  worldX: bonfireWorldX,
+                  activityKind: 'bonfire',
+                })
+              }
+              aria-label="Ngồi sưởi ấm bên bếp lửa trại mùa đông"
+            >
+              <WinterBonfireProp isWarmGlow={isWarmGlow} />
             </button>
           </div>
         );

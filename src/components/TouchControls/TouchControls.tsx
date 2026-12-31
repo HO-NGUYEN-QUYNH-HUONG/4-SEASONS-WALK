@@ -19,6 +19,8 @@ interface TouchControlsProps {
   onOpenFishLog: () => void;
   onPhoneDial: () => void;
   onPhoneBook: () => void;
+  onPaintNext: () => void;
+  onRoastMarshmallow: () => void;
 }
 
 export function TouchControls({
@@ -37,6 +39,8 @@ export function TouchControls({
   onOpenFishLog,
   onPhoneDial,
   onPhoneBook,
+  onPaintNext,
+  onRoastMarshmallow,
 }: TouchControlsProps) {
   const cfg = SEASONS[season];
   const isNight = timeOfDay === 'night';
@@ -46,7 +50,9 @@ export function TouchControls({
     playerAction === 'sheltering' ||
     playerAction === 'fishing' ||
     playerAction === 'flying_kite' ||
-    playerAction === 'phone_booth';
+    playerAction === 'phone_booth' ||
+    playerAction === 'painting' ||
+    playerAction === 'bonfire';
   const canInteract = isResting || nearbySpot !== null;
 
   const style: CSSProperties = {
@@ -60,7 +66,11 @@ export function TouchControls({
   const interactLabel =
     playerAction === 'fishing' && fishingBite
       ? 'Giật cần! (E)'
-      : playerAction === 'phone_booth'
+      : playerAction === 'painting'
+        ? 'Rời giá vẽ'
+        : playerAction === 'bonfire'
+          ? 'Rời lửa trại'
+          : playerAction === 'phone_booth'
         ? 'Rời bốt'
         : playerAction === 'flying_kite'
           ? 'Thu diều'
@@ -87,7 +97,25 @@ export function TouchControls({
         style={style}
       >
         {/* Contextual Phone Booth controls for Mobile / iPad */}
-        {playerAction === 'phone_booth' ? (
+        {playerAction === 'painting' ? (
+          <>
+            <button type="button" className={styles.contextBtn} onClick={onPaintNext}>
+              Tô màu (F)
+            </button>
+            <button type="button" className={`${styles.interactButton} ${styles.interactReady}`} onClick={onInteract}>
+              <span>{interactLabel}</span>
+            </button>
+          </>
+        ) : playerAction === 'bonfire' ? (
+          <>
+            <button type="button" className={styles.contextBtn} onClick={onRoastMarshmallow}>
+              Nướng kẹo (F)
+            </button>
+            <button type="button" className={`${styles.interactButton} ${styles.interactReady}`} onClick={onInteract}>
+              <span>{interactLabel}</span>
+            </button>
+          </>
+        ) : playerAction === 'phone_booth' ? (
           <>
             <button type="button" className={styles.contextBtn} onClick={onPhoneDial}>
               Quay số

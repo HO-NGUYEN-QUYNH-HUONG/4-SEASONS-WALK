@@ -11,13 +11,16 @@ export type PlayerAction =
   | 'sheltering'
   | 'fishing'
   | 'flying_kite'
-  | 'phone_booth';
+  | 'phone_booth'
+  | 'painting'
+  | 'bonfire';
 
 export type SpotType = 'bench' | 'picnic' | 'activity';
 
 export type ActivityKind =
   | 'cat'
   | 'flower_cart'
+  | 'easel'
   | 'ice_cream'
   | 'shelter'
   | 'fishing'
@@ -25,6 +28,7 @@ export type ActivityKind =
   | 'bakery'
   | 'phone_booth'
   | 'cocoa_cart'
+  | 'bonfire'
   | 'snowman';
 
 export type CocoaFlavor = 'marshmallow' | 'cinnamon' | 'dark_choco';
@@ -41,6 +45,7 @@ export type KiteStyle = 'butterfly' | 'koi' | 'diamond' | 'swallow';
 export type MemoryId =
   | 'spring-cat'
   | 'spring-flower'
+  | 'spring-painting'
   | 'summer-ice_cream'
   | 'summer-fishing'
   | 'summer-gazebo'
@@ -48,7 +53,8 @@ export type MemoryId =
   | 'autumn-kite'
   | 'autumn-phone'
   | 'winter-snowman'
-  | 'winter-cocoa';
+  | 'winter-cocoa'
+  | 'winter-bonfire';
 
 export interface MemoryRecord {
   id: MemoryId;
@@ -209,6 +215,9 @@ export interface LoopSnapshot {
   gazeboViewMode: 'bench' | 'cinematic';
   kiteOffsetX: number; // -280 .. 280
   kiteStyle: KiteStyle;
+  paintingStage: number; // 0: blank sketch, 1: sky & lake, 2: sakura grove, 3: drifting petals
+  paintingTint: 'sakura' | 'peach' | 'lavender';
+  marshmallowStage: number; // 0: warming hands, 1: soft white, 2: golden toast, 3: caramelized cozy!
   autoWalk: boolean;
   lapCount: number;
   time: number;

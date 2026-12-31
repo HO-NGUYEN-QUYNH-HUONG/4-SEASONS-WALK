@@ -1,0 +1,390 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeZoom 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.backdropSky {
+  position: relative;
+  height: 46%;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  top: 18%;
+  right: 22%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf4 0%, rgba(255, 232, 214, 0.72) 55%, transparent 74%);
+}
+
+.moon {
+  position: absolute;
+  top: 16%;
+  right: 22%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #f5f2dc;
+  box-shadow: 0 0 36px rgba(242, 240, 210, 0.55);
+}
+
+.farHills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 112px;
+}
+
+.treeLeft,
+.treeRight {
+  position: absolute;
+  bottom: -10px;
+  width: clamp(140px, 22vw, 240px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(48, 30, 36, 0.14));
+}
+
+.treeLeft {
+  left: -18px;
+}
+
+.treeRight {
+  right: -18px;
+}
+
+.backdropLake {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.waterShimmer {
+  position: absolute;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scaleX(0.88);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scaleX(1.06);
+  }
+}
+
+.grassFloor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(180deg, #88b87d 0%, #6d9c64 100%);
+  border-top: 6px solid rgba(255, 252, 246, 0.42);
+}
+
+.petalsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  border-radius: 70% 10% 70% 10%;
+  opacity: 0.82;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.86;
+  }
+  100% {
+    transform: translate(110px, 108vh) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+.captionBar {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: rgba(255, 252, 247, 0.84);
+  border: 1px solid rgba(132, 96, 106, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(42, 28, 34, 0.12);
+  max-width: min(92vw, 520px);
+  text-align: center;
+}
+
+.captionTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4a353b;
+}
+
+.stepsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.stepDot {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #826d72;
+  background: rgba(130, 109, 114, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stepDotDone {
+  color: #ffffff;
+  background: #d66b8c;
+}
+
+.easelStage {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(88vw, 400px);
+}
+
+.easelLegs {
+  position: absolute;
+  inset: 14px 0 -76px 0;
+  pointer-events: none;
+}
+
+.legLeft,
+.legRight,
+.legCenter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6e4a2e 0%, #9b6b43 55%, #634228 100%);
+  box-shadow: 0 8px 18px rgba(32, 20, 12, 0.22);
+}
+
+.legLeft {
+  left: 20%;
+  transform: rotate(9deg);
+  transform-origin: top center;
+}
+
+.legRight {
+  right: 20%;
+  transform: rotate(-9deg);
+  transform-origin: top center;
+}
+
+.legCenter {
+  left: 50%;
+  width: 11px;
+  transform: translateX(-50%);
+  opacity: 0.85;
+}
+
+.easelTopCap {
+  width: 46px;
+  height: 16px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #a67448 0%, #7d5432 100%);
+  border: 1.5px solid #593b21;
+  margin-bottom: -2px;
+  z-index: 2;
+}
+
+.canvasFrame {
+  position: relative;
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 3px solid #8a623f;
+  background: #fbf6ed;
+  box-shadow:
+    0 16px 38px rgba(36, 22, 18, 0.28),
+    inset 0 0 0 1px rgba(138, 98, 63, 0.24);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  z-index: 3;
+}
+
+.canvasFrame:hover {
+  transform: scale(1.015);
+}
+
+.canvasFrame:active {
+  transform: scale(0.99);
+}
+
+.canvasSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.paintLayer {
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.paintVisible {
+  opacity: 1;
+}
+
+.easelTray {
+  width: 108%;
+  height: 14px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #b58255 0%, #7c5432 100%);
+  border: 1.5px solid #593b21;
+  box-shadow: 0 8px 16px rgba(32, 20, 12, 0.28);
+  z-index: 4;
+}
+
+.paletteTray {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.9);
+  border: 1px solid rgba(130, 96, 72, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(32, 20, 12, 0.16);
+  z-index: 5;
+}
+
+.paletteLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #5e473c;
+  margin-right: 2px;
+}
+
+.swatchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(110, 82, 74, 0.18);
+  background: #fffaf5;
+  color: #4d3936;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.swatchBtn:hover {
+  transform: translateY(-1px);
+}
+
+.swatchActive {
+  border-color: #d66b8c;
+  background: #fff0f4;
+  transform: scale(1.04);
+}
+
+.swatchDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.resetBtn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 96, 72, 0.28);
+  background: transparent;
+  color: #6b5349;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .captionBar {
+    top: 122px;
+    padding: 6px 12px;
+  }
+
+  .captionTitle {
+    font-size: 0.74rem;
+  }
+
+  .easelStage {
+    bottom: 84px;
+    width: min(88vw, 330px);
+  }
+
+  .easelLegs {
+    bottom: -64px;
+  }
+
+  .swatchBtn,
+  .resetBtn {
+    min-height: 34px;
+  }
+}

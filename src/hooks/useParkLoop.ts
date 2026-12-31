@@ -45,6 +45,8 @@ interface UseParkLoopOptions {
   onInteract?: (action: PlayerAction) => void;
   onLapComplete?: (lap: number) => void;
   onWindChime?: () => void;
+  onBrushStroke?: () => void;
+  onFireCrackle?: () => void;
 }
 
 function getSignedWrappedDelta(a: number, b: number): number {
@@ -134,7 +136,9 @@ function isRestingAction(action: PlayerAction): boolean {
     action === 'sheltering' ||
     action === 'fishing' ||
     action === 'flying_kite' ||
-    action === 'phone_booth'
+    action === 'phone_booth' ||
+    action === 'painting' ||
+    action === 'bonfire'
   );
 }
 
@@ -191,6 +195,10 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
     chimeTimer: 4.5,
     kiteOffsetX: 0,
     kiteStyle: 'butterfly' as KiteStyle,
+    paintingStage: 0,
+    paintingTint: 'sakura' as 'sakura' | 'peach' | 'lavender',
+    marshmallowStage: 0,
+    crackleTimer: 0.7,
     lapCount: 0,
     time: 0,
   });
@@ -249,6 +257,9 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
       gazeboViewMode: 'bench',
       kiteOffsetX: 0,
       kiteStyle: 'butterfly',
+      paintingStage: 0,
+      paintingTint: 'sakura',
+      marshmallowStage: 0,
       autoWalk: false,
       lapCount: 0,
       time: 0,
@@ -308,6 +319,43 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
     s.teaSipCount += 1;
     callbacksRef.current.onInteract?.('sheltering');
   }, []);
+
+  const paintNextStroke = useCallback(
+    (tint?: 'sakura' | 'peach' | 'lavender') => {
+      const s = stateRef.current;
+      if (s.playerAction !== 'painting') return;
+      if (tint) {
+        s.paintingTint = tint;
+      }
+      if (s.paintingStage < 3) {
+        s.paintingStage += 1;
+        callbacksRef.current.onBrushStroke?.();
+        if (s.paintingStage >= 3) {
+          unlockMemory('spring-painting');
+          callbacksRef.current.onInteract?.('painting');
+        }
+      } else if (tint) {
+        callbacksRef.current.onBrushStroke?.();
+      }
+    },
+    [unlockMemory],
+  );
+
+  const resetPainting = useCallback(() => {
+    const s = stateRef.current;
+    if (s.playerAction !== 'painting') return;
+    s.paintingStage = 0;
+    callbacksRef.current.onBrushStroke?.();
+  }, []);
+
+  const roastMarshmallow = useCallback(() => {
+    const s = stateRef.current;
+    if (s.playerAction !== 'bonfire') return;
+    s.marshmallowStage = s.marshmallowStage >= 3 ? 1 : s.marshmallowStage + 1;
+    unlockMemory('winter-bonfire');
+    callbacksRef.current.onFireCrackle?.();
+    callbacksRef.current.onInteract?.('bonfire');
+  }, [unlockMemory]);
 
   const toggleRain = useCallback(() => {
     const s = stateRef.current;
@@ -514,6 +562,30 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
           return;
         }
 
+        if (target.activityKind === 'easel') {
+          s.worldX = normalizeWorldX(target.worldX);
+          s.facing = 'right';
+          s.playerAction = 'painting';
+          s.activeSpotId = target.id;
+          s.activeSpotType = 'activity';
+          markVisited(target.id);
+          callbacksRef.current.onInteract?.('painting');
+          return;
+        }
+
+        if (target.activityKind === 'bonfire') {
+          s.worldX = normalizeWorldX(target.worldX);
+          s.facing = 'right';
+          s.playerAction = 'bonfire';
+          s.activeSpotId = target.id;
+          s.activeSpotType = 'activity';
+          s.crackleTimer = 0.4;
+          markVisited(target.id);
+          unlockMemory('winter-bonfire');
+          callbacksRef.current.onInteract?.('bonfire');
+          return;
+        }
+
         if (target.activityKind === 'snowman') {
           if (s.snowmanStage < 3) {
             s.snowmanStage += 1;
@@ -673,6 +745,12 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
           if (s.playerAction === 'sheltering') {
             event.preventDefault();
             sipTea();
+          } else if (s.playerAction === 'painting') {
+            event.preventDefault();
+            paintNextStroke();
+          } else if (s.playerAction === 'bonfire') {
+            event.preventDefault();
+            roastMarshmallow();
           }
           break;
         case 'KeyV':
@@ -724,7 +802,7 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
     };
-  }, [cycleKiteStyle, interactWithSpot, openFishLog, sipTea, standUp, toggleAutoWalk, toggleGazeboView, toggleScrapbook]);
+  }, [cycleKiteStyle, interactWithSpot, openFishLog, paintNextStroke, roastMarshmallow, sipTea, standUp, toggleAutoWalk, toggleGazeboView, toggleScrapbook]);
 
   useEffect(() => {
     let rafId = 0;
@@ -760,6 +838,15 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
           if (s.teaSipTimer <= 0) {
             s.teaSipActive = false;
           }
+        }
+      }
+
+      // Winter bonfire cozy firewood crackling SFX timer
+      if (s.playerAction === 'bonfire') {
+        s.crackleTimer -= dt;
+        if (s.crackleTimer <= 0) {
+          callbacksRef.current.onFireCrackle?.();
+          s.crackleTimer = 0.8 + Math.random() * 1.4;
         }
       }
 
@@ -910,6 +997,9 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
         gazeboViewMode: s.gazeboViewMode,
         kiteOffsetX: s.kiteOffsetX,
         kiteStyle: s.kiteStyle,
+        paintingStage: s.paintingStage,
+        paintingTint: s.paintingTint,
+        marshmallowStage: s.marshmallowStage,
         autoWalk: s.autoWalk,
         lapCount: s.lapCount,
         time: s.time,
@@ -939,6 +1029,9 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
     drawAnotherFlower,
     confirmFlower,
     sipTea,
+    paintNextStroke,
+    resetPainting,
+    roastMarshmallow,
     openFishLog,
     toggleScrapbook,
     toggleGazeboView,

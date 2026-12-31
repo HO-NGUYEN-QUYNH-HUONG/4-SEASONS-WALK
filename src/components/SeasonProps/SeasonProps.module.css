@@ -63,6 +63,38 @@
   z-index: 9;
 }
 
+.fishingPierAssembly {
+  bottom: 30.6%;
+  width: 380px;
+  height: 96px;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.pierAnglerLeft {
+  position: absolute;
+  left: 84px;
+  bottom: 51px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pierAnglerCenter {
+  position: absolute;
+  left: 190px;
+  bottom: 50px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.pierAnglerRight {
+  position: absolute;
+  left: 298px;
+  bottom: 51px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 .decoSnowmanProp {
   bottom: 16.2%;
   pointer-events: none;

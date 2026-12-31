@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { SEASON_ORDER, SEASONS } from '../../constants/seasons';
+import { MEMORY_CATALOG, SEASON_ORDER, SEASONS } from '../../constants/seasons';
 import type { PlayerAction, SeasonId, TimeOfDay } from '../../types/park';
 import styles from './SeasonHud.module.css';
 
@@ -105,17 +105,18 @@ export function SeasonHud({
         ? cfg.picnicActivity
         : playerAction === 'sheltering'
           ? isRaining
-            ? 'Đang trú mưa dưới mái hiên gỗ, ngắm mưa trên mặt sông'
-            : 'Đang ngồi thư giãn trong chòi gỗ ngắm sông'
+            ? 'Đang trú mưa dưới mái hiên gỗ · V đổi góc · F uống trà · E rời chòi'
+            : 'Đang thư giãn trong chòi gỗ ngắm sông · V đổi góc · F uống trà · E rời chòi'
           : playerAction === 'fishing'
-            ? 'Đang ngồi câu cá thư giãn cùng bạn bên bờ hồ'
+            ? 'Đang câu cá cùng bạn bên bến cầu gỗ · B sổ cá · E rời chỗ câu'
             : null;
 
   return (
-    <header
-      className={`${styles.hudContainer} ${isHidden ? styles.hudHidden : ''}`}
-      style={hudStyle}
-    >
+    <>
+      <header
+        className={`${styles.hudContainer} ${isHidden ? styles.hudHidden : ''}`}
+        style={hudStyle}
+      >
       <div className={styles.topBar}>
         <div className={styles.brandGroup}>
           <h1 className={styles.title}>Four Seasons Park Walk</h1>
@@ -209,12 +210,20 @@ export function SeasonHud({
               <line x1="5.5" y1="2" x2="5.5" y2="14" stroke="currentColor" strokeWidth="1.4" />
               <circle cx="9.6" cy="7.5" r="1.8" fill="currentColor" opacity="0.8" />
             </svg>
-            <span>{memoryCount}/10</span>
+            <span>{memoryCount}/{MEMORY_CATALOG.length}</span>
           </button>
         </div>
       </div>
-
-      {activityLine && <div className={styles.activityPill}>{activityLine}</div>}
     </header>
+
+    {activityLine && (
+      <div
+        className={`${styles.activityPill} ${isHidden ? styles.activityPillHidden : ''}`}
+        style={hudStyle}
+      >
+        {activityLine}
+      </div>
+    )}
+    </>
   );
 }

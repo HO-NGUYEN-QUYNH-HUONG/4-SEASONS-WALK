@@ -5,8 +5,10 @@ import { ParkCanvas } from './components/ParkCanvas/ParkCanvas';
 import { PhoneBoothView } from './components/PhoneBoothView/PhoneBoothView';
 import { SeasonActivityModal } from './components/SeasonActivityModal/SeasonActivityModal';
 import { SeasonHud } from './components/SeasonHud/SeasonHud';
+import { SpringPaintingView } from './components/SpringPaintingView/SpringPaintingView';
 import { TouchControls } from './components/TouchControls/TouchControls';
 import { WeatherWidget } from './components/WeatherWidget/WeatherWidget';
+import { WinterBonfireView } from './components/WinterBonfireView/WinterBonfireView';
 import { BOOK_QUOTES } from './constants/seasons';
 import { useAmbientAudio } from './hooks/useAmbientAudio';
 import { useIdleTimer } from './hooks/useIdleTimer';
@@ -38,6 +40,8 @@ function App() {
     playPhoneRing,
     playPhoneDial,
     playPageFlip,
+    playBrushStroke,
+    playFireCrackle,
     playChime,
   } = useAmbientAudio(currentSeason, isRainingView);
 
@@ -118,6 +122,9 @@ function App() {
     drawAnotherFlower,
     confirmFlower,
     sipTea,
+    paintNextStroke,
+    resetPainting,
+    roastMarshmallow,
     openFishLog,
     toggleScrapbook,
     toggleGazeboView,
@@ -128,6 +135,8 @@ function App() {
     onInteract: handleInteractSound,
     onLapComplete: handleLapComplete,
     onWindChime: playWindChime,
+    onBrushStroke: playBrushStroke,
+    onFireCrackle: playFireCrackle,
   });
 
   useEffect(() => {
@@ -217,7 +226,27 @@ function App() {
         onOpenFishLog={openFishLog}
         onPhoneDial={handleDialPhone}
         onPhoneBook={handleOpenBook}
+        onPaintNext={() => paintNextStroke()}
+        onRoastMarshmallow={roastMarshmallow}
       />
+
+      {snapshot.playerAction === 'painting' && (
+        <SpringPaintingView
+          timeOfDay={snapshot.timeOfDay}
+          paintingStage={snapshot.paintingStage}
+          paintingTint={snapshot.paintingTint}
+          onPaintNext={paintNextStroke}
+          onReset={resetPainting}
+        />
+      )}
+
+      {snapshot.playerAction === 'bonfire' && (
+        <WinterBonfireView
+          timeOfDay={snapshot.timeOfDay}
+          marshmallowStage={snapshot.marshmallowStage}
+          onRoast={roastMarshmallow}
+        />
+      )}
 
       {snapshot.playerAction === 'phone_booth' && (
         <PhoneBoothView

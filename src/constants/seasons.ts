@@ -166,6 +166,14 @@ export const MEMORY_CATALOG: MemoryCatalogItem[] = [
     accent: '#e07a9b',
   },
   {
+    id: 'spring-painting',
+    season: 'spring',
+    title: 'Bức tranh hoa đào',
+    diaryLine: 'Ba nét cọ màu nước lưu giữ cả chiều xuân bên hồ.',
+    hint: 'Hoàn thành bức tranh màu nước trên giá vẽ Mùa Xuân.',
+    accent: '#ec8fa9',
+  },
+  {
     id: 'summer-ice_cream',
     season: 'summer',
     title: 'Thưởng thức kem Hè',
@@ -228,6 +236,14 @@ export const MEMORY_CATALOG: MemoryCatalogItem[] = [
     diaryLine: 'Ôm ly cacao bốc khói ấm áp cùng bánh quế giòn thơm.',
     hint: 'Ghé xe Cacao Nóng & Bánh Quế ở Mùa Đông.',
     accent: '#9c5a3c',
+  },
+  {
+    id: 'winter-bonfire',
+    season: 'winter',
+    title: 'Lửa trại bên hồ băng',
+    diaryLine: 'Hơ tay sưởi ấm và nướng kẹo marshmallow vàng giòn giữa tuyết.',
+    hint: 'Ngồi sưởi ấm & nướng marshmallow bên bếp lửa Mùa Đông.',
+    accent: '#d96b34',
   },
 ];
 
@@ -372,6 +388,14 @@ export const SEASON_ACTIVITIES: Record<SeasonId, SeasonActivityDefinition[]> = {
       label: 'Nhận hoa & thiệp',
       hint: 'Quầy hoa tươi mùa xuân kèm lời nhắn dịu dàng',
     },
+    {
+      id: 'easel',
+      season: 'spring',
+      kind: 'easel',
+      localX: 2200,
+      label: 'Vẽ tranh màu nước',
+      hint: 'Ngồi trước giá vẽ ghi lại hàng hoa đào ven hồ',
+    },
   ],
   summer: [
     {
@@ -386,7 +410,7 @@ export const SEASON_ACTIVITIES: Record<SeasonId, SeasonActivityDefinition[]> = {
       id: 'shelter',
       season: 'summer',
       kind: 'shelter',
-      localX: 1180,
+      localX: 2200,
       label: 'Vào chòi nghỉ',
       hint: 'Ngồi trong chòi gỗ hóng gió mát ngắm mặt sông',
     },
@@ -441,6 +465,14 @@ export const SEASON_ACTIVITIES: Record<SeasonId, SeasonActivityDefinition[]> = {
       localX: 1420,
       label: 'Cacao nóng & Bánh quế',
       hint: 'Mua ly cacao ấm bốc khói giữa trời tuyết',
+    },
+    {
+      id: 'bonfire',
+      season: 'winter',
+      kind: 'bonfire',
+      localX: 2200,
+      label: 'Sưởi ấm lửa trại',
+      hint: 'Ngồi hơ tay & nướng marshmallow bên hồ đóng băng',
     },
   ],
 };

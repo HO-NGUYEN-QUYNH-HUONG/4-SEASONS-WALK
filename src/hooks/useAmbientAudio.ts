@@ -592,6 +592,62 @@ export function useAmbientAudio(season: SeasonId, isRaining: boolean = false) {
     src.start(now, Math.random() * 2, 0.24);
   }, []);
 
+  const playBrushStroke = useCallback(() => {
+    if (!enabledRef.current) return;
+    const graph = graphRef.current;
+    if (!graph || graph.ctx.state !== 'running') return;
+
+    const now = graph.ctx.currentTime;
+    const src = graph.ctx.createBufferSource();
+    src.buffer = graph.noiseBuffer;
+
+    const filter = graph.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 0.85;
+    filter.frequency.setValueAtTime(900, now);
+    filter.frequency.exponentialRampToValueAtTime(2150, now + 0.16);
+    filter.frequency.exponentialRampToValueAtTime(1100, now + 0.34);
+
+    const gain = graph.ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.048, now + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(graph.ambientGain);
+    src.start(now, Math.random() * 2, 0.38);
+  }, []);
+
+  const playFireCrackle = useCallback(() => {
+    if (!enabledRef.current) return;
+    const graph = graphRef.current;
+    if (!graph || graph.ctx.state !== 'running') return;
+
+    const now = graph.ctx.currentTime;
+    const pops = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < pops; i += 1) {
+      const t = now + i * (0.04 + Math.random() * 0.09);
+      const src = graph.ctx.createBufferSource();
+      src.buffer = graph.noiseBuffer;
+
+      const filter = graph.ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 1800 + Math.random() * 1600;
+
+      const gain = graph.ctx.createGain();
+      const peak = 0.025 + Math.random() * 0.032;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(peak, t + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.042);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(graph.ambientGain);
+      src.start(t, Math.random() * 2.4, 0.055);
+    }
+  }, []);
+
   const playChime = useCallback(() => {
     if (!enabledRef.current && !musicEnabledRef.current) return;
     const graph = graphRef.current;
@@ -641,6 +697,8 @@ export function useAmbientAudio(season: SeasonId, isRaining: boolean = false) {
     playPhoneRing,
     playPhoneDial,
     playPageFlip,
+    playBrushStroke,
+    playFireCrackle,
     playChime,
   };
 }

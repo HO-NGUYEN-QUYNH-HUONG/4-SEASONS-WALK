@@ -78,7 +78,7 @@ const TREE_OFFSETS: PropItem[] = [
   { key: 't7', localX: 2420, scale: 0.95, variant: 0 },
 ];
 
-// Every lamp is >= 150px clear of Fishing NPC (1440), Shelter (1180), Flower Cart (1260) & Kite Field (2210)!
+// Every lamp is >= 150px clear of Fishing NPC (1440), Shelter (2200), Flower Cart (1240) & Kite Field (2210)!
 const LAMP_OFFSETS = [280, 665, 1020, 1640, 2040, 2360];
 
 const BRIDGE_OFFSET = 1320;
@@ -391,6 +391,10 @@ export function ParkCanvas({
       const segStart = segIndex * SEASON_LENGTH;
 
       for (const tree of TREE_OFFSETS) {
+        // Keep Summer pier zone (1320 & 1620) open and unobstructed by big tree canopies!
+        if (segSeason === 'summer' && (tree.localX === 1320 || tree.localX === 1620)) {
+          continue;
+        }
         const delta = getSignedWrappedDelta(segStart + tree.localX, worldX);
         if (Math.abs(delta) <= viewBuffer) {
           trees.push({
@@ -932,31 +936,42 @@ export function ParkCanvas({
                 </svg>
               </div>
 
-              {/* Horizontal wooden railing running across the bottom foreground */}
-              <div className={styles.cinematicRailing} aria-hidden="true" />
+              {/* Full-width 100vw Wooden Balcony Railing anchoring teacup & potted plant with zero floating gap */}
+              <div className={styles.cinematicRailing}>
+                <div className={styles.railingTopCap} aria-hidden="true" />
+                <div className={styles.railingBalusters} aria-hidden="true" />
+                <div className={styles.railingBottomSill} aria-hidden="true" />
 
-              {/* Steaming teacup resting firmly ON the wooden railing (left side!) */}
-              <button type="button" className={styles.cinematicTeaFg} onClick={onSipTea} aria-label="Nhấp ngụm trà ấm (F)">
-                <svg width="96" height="78" viewBox="0 0 112 92" aria-hidden="true">
-                  <ellipse cx="56" cy="78" rx="44" ry="8" fill="rgba(48, 32, 20, 0.34)" />
-                  <ellipse cx="56" cy="72" rx="34" ry="7" fill="#e6d6c1" stroke="#a68c72" strokeWidth="1.6" />
-                  <rect x="34" y="34" width="44" height="36" rx="10" fill="#fffaf2" stroke="#b5a38e" strokeWidth="2" />
-                  <ellipse cx="56" cy="36" rx="20" ry="5" fill="#d99a56" opacity="0.88" />
-                  <path d="M78 44 Q92 44 88 58 Q84 64 76 62" fill="none" stroke="#fffaf2" strokeWidth="4" strokeLinecap="round" />
-                  <path d="M46 28 Q42 16 49 6" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="2.4" strokeLinecap="round" />
-                  <path d="M62 24 Q67 12 60 2" fill="none" stroke="rgba(255,255,255,0.78)" strokeWidth="2.2" strokeLinecap="round" />
-                </svg>
-              </button>
+                {/* Steaming teacup resting flush ON the handrail top surface (left) */}
+                <button
+                  type="button"
+                  className={styles.cinematicTeaFg}
+                  onClick={onSipTea}
+                  aria-label="Nhấp ngụm trà ấm (F)"
+                >
+                  {!teaSipActive && <span className={styles.teaHint}>[F] Uống trà</span>}
+                  <svg width="96" height="76" viewBox="10 2 92 78" aria-hidden="true" style={{ display: 'block' }}>
+                    <ellipse cx="56" cy="76" rx="40" ry="4" fill="rgba(34, 20, 10, 0.36)" />
+                    <ellipse cx="56" cy="71" rx="34" ry="7" fill="#e6d6c1" stroke="#a68c72" strokeWidth="1.6" />
+                    <rect x="34" y="33" width="44" height="36" rx="10" fill="#fffaf2" stroke="#b5a38e" strokeWidth="2" />
+                    <ellipse cx="56" cy="35" rx="20" ry="5" fill="#d99a56" opacity="0.88" />
+                    <path d="M78 43 Q92 43 88 57 Q84 63 76 61" fill="none" stroke="#fffaf2" strokeWidth="4" strokeLinecap="round" />
+                    <path d="M46 27 Q42 15 49 5" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="2.4" strokeLinecap="round" />
+                    <path d="M62 23 Q67 11 60 2" fill="none" stroke="rgba(255,255,255,0.78)" strokeWidth="2.2" strokeLinecap="round" />
+                  </svg>
+                </button>
 
-              {/* Cute potted plant resting ON the wooden railing (right side!) */}
-              <div className={styles.cinematicPlantFg} aria-hidden="true">
-                <svg width="78" height="86" viewBox="0 0 78 86">
-                  <polygon points="18,48 60,48 52,82 26,82" fill="#c77a54" stroke="#8f4e30" strokeWidth="2" />
-                  <rect x="14" y="42" width="50" height="8" rx="3" fill="#d68c64" stroke="#8f4e30" strokeWidth="1.6" />
-                  <path d="M39 42 Q26 24 14 26 Q24 38 39 42 Z" fill="#5e9e68" />
-                  <path d="M39 42 Q52 22 66 24 Q54 38 39 42 Z" fill="#4f8c58" />
-                  <path d="M39 42 Q32 14 39 4 Q48 16 39 42 Z" fill="#6fb579" />
-                </svg>
+                {/* Cute potted plant resting flush ON the handrail top surface (right) */}
+                <div className={styles.cinematicPlantFg} aria-hidden="true">
+                  <svg width="68" height="86" viewBox="8 2 62 82" style={{ display: 'block' }}>
+                    <ellipse cx="39" cy="81" rx="22" ry="3.5" fill="rgba(34, 20, 10, 0.34)" />
+                    <polygon points="18,48 60,48 52,81 26,81" fill="#c77a54" stroke="#8f4e30" strokeWidth="2" />
+                    <rect x="14" y="42" width="50" height="8" rx="3" fill="#d68c64" stroke="#8f4e30" strokeWidth="1.6" />
+                    <path d="M39 42 Q26 24 14 26 Q24 38 39 42 Z" fill="#5e9e68" />
+                    <path d="M39 42 Q52 22 66 24 Q54 38 39 42 Z" fill="#4f8c58" />
+                    <path d="M39 42 Q32 14 39 4 Q48 16 39 42 Z" fill="#6fb579" />
+                  </svg>
+                </div>
               </div>
             </>
           ) : (
@@ -998,7 +1013,7 @@ export function ParkCanvas({
               </div>
 
               <div className={styles.shelterInteriorBench}>
-                {/* Side table & Tea tray firmly positioned on the LEFT side (never overlapping puppy on the RIGHT!) */}
+                {/* 3 cleanly separated objects left-to-right: Standalone Tea Table — open gap — Bench (Character + Sleeping Puppy) */}
                 <button
                   type="button"
                   className={styles.teaTrayButton}
@@ -1006,29 +1021,30 @@ export function ParkCanvas({
                   aria-label="Uống trà ấm (Phím F)"
                 >
                   {!teaSipActive && <span className={styles.teaHint}>[F] Uống trà</span>}
-                  <svg width="104" height="122" viewBox="0 0 104 122" aria-hidden="true">
-                    {/* Small wooden side table */}
-                    <rect x="20" y="52" width="10" height="68" fill="#5c3b20" />
-                    <rect x="74" y="52" width="10" height="68" fill="#5c3b20" />
-                    <rect x="8" y="42" width="88" height="12" rx="4" fill="#8f6039" stroke="#5c3b20" strokeWidth="2" />
+                  <svg className={styles.teaTableSvg} width="108" height="122" viewBox="0 0 108 122" aria-hidden="true">
+                    {/* Small standalone wooden side table */}
+                    <rect x="20" y="54" width="10" height="68" fill="#5c3b20" />
+                    <rect x="78" y="54" width="10" height="68" fill="#5c3b20" />
+                    <rect x="10" y="44" width="88" height="12" rx="4" fill="#8f6039" stroke="#5c3b20" strokeWidth="2" />
                     {/* Teapot */}
-                    <circle cx="36" cy="30" r="10" fill="#e8dfd3" stroke="#9e8e7b" strokeWidth="1.4" />
-                    <path d="M26 28 Q18 24 22 32" fill="none" stroke="#9e8e7b" strokeWidth="2.4" strokeLinecap="round" />
-                    <path d="M44 28 L50 24" stroke="#9e8e7b" strokeWidth="2.6" strokeLinecap="round" />
+                    <circle cx="38" cy="32" r="10" fill="#e8dfd3" stroke="#9e8e7b" strokeWidth="1.4" />
+                    <path d="M28 30 Q20 26 24 34" fill="none" stroke="#9e8e7b" strokeWidth="2.4" strokeLinecap="round" />
+                    <path d="M46 30 L52 26" stroke="#9e8e7b" strokeWidth="2.6" strokeLinecap="round" />
                     {/* Steaming teacup */}
-                    <rect x="60" y="27" width="14" height="12" rx="3" fill="#fffaf0" stroke="#b5a38e" strokeWidth="1.2" />
-                    <path d="M64 23 Q62 17 66 12" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="1.6" strokeLinecap="round" />
+                    <rect x="62" y="29" width="14" height="12" rx="3" fill="#fffaf0" stroke="#b5a38e" strokeWidth="1.2" />
+                    <path d="M66 25 Q64 19 68 14" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
                 </button>
 
-                <svg width="680" height="240" viewBox="0 0 680 240" aria-label="Ngồi nghỉ cùng chú chó nhỏ trong chòi gỗ">
-                  <rect x="132" y="178" width="468" height="20" rx="6" fill="#9e6d44" stroke="#5c3b20" strokeWidth="2.5" />
-                  <line x1="146" y1="186" x2="588" y2="186" stroke="#c49164" strokeWidth="2" opacity="0.55" />
-                  <rect x="156" y="198" width="20" height="42" fill="#633f23" />
-                  <rect x="556" y="198" width="20" height="42" fill="#633f23" />
+                <svg className={styles.benchDuoSvg} width="440" height="240" viewBox="0 0 440 240" aria-label="Ngồi nghỉ cùng chú chó nhỏ trong chòi gỗ">
+                  {/* Compact wooden bench standing cleanly to the RIGHT of the tea table */}
+                  <rect x="16" y="178" width="408" height="20" rx="6" fill="#9e6d44" stroke="#5c3b20" strokeWidth="2.5" />
+                  <line x1="30" y1="186" x2="410" y2="186" stroke="#c49164" strokeWidth="2" opacity="0.55" />
+                  <rect x="44" y="198" width="20" height="42" fill="#633f23" />
+                  <rect x="376" y="198" width="20" height="42" fill="#633f23" />
 
-                  {/* Character comfortably center-left */}
-                  <g transform="translate(216, 34)">
+                  {/* Character comfortably seated center-left of the bench */}
+                  <g transform="translate(52, 34)">
                     <path d="M56 144 Q112 138 134 148 L128 158 L54 156 Z" fill="#5882b0" />
                     <path d="M50 76 Q82 64 114 78 L118 144 L46 144 Z" fill="#edf8f3" stroke="#b9d8cb" strokeWidth="2" />
                     <path d="M48 102 H116" stroke="#5fb899" strokeWidth="5" />
@@ -1036,8 +1052,8 @@ export function ParkCanvas({
                     <path d="M74 56 Q88 94 72 118 Q98 102 96 58 Z" fill="#3a251d" />
                   </g>
 
-                  {/* Curled-up sleeping golden puppy on the RIGHT side — cleanly separated from tea table! */}
-                  <g transform="translate(428, 118)">
+                  {/* Curled-up sleeping golden puppy on the RIGHT side of the bench */}
+                  <g transform="translate(248, 118)">
                     <ellipse cx="64" cy="42" rx="44" ry="24" fill="#e6a65c" />
                     <ellipse cx="58" cy="48" rx="28" ry="13" fill="#fff2dc" opacity="0.7" />
                     <path d="M98 34 Q118 20 112 46" fill="none" stroke="#cf8c44" strokeWidth="10" strokeLinecap="round" />
@@ -1063,9 +1079,6 @@ export function ParkCanvas({
           <div className={styles.gazeboControls}>
             <button type="button" className={styles.gazeboPillBtn} onClick={onToggleGazeboView}>
               [V] {gazeboViewMode === 'bench' ? 'Thả hồn' : 'Nhìn trong chòi'}
-            </button>
-            <button type="button" className={styles.gazeboPillBtn} onClick={onSipTea}>
-              [F] Uống trà
             </button>
           </div>
         </div>
@@ -1193,154 +1206,164 @@ export function ParkCanvas({
               </div>
             )}
 
-            <div className={styles.fishingShoreEdge} />
-
-            {/* Close-up rear view of anglers crew (friend + player + 2 extra weekend anglers along shore!), fish shadows & swaying reeds */}
-            <div className={styles.fishingDuoWrap}>
-              <svg width="620" height="330" viewBox="-30 0 620 330" aria-label="Ngồi câu cá cùng bạn bè bên bờ sông">
-                {/* Distant extra angler LEFT: young person wearing baseball cap */}
-                <g transform="translate(-14, 178) scale(0.76)" opacity="0.9">
-                  <path d="M62 24 Q74 -44 86 -72" fill="none" stroke="#855a34" strokeWidth="3.2" strokeLinecap="round" />
-                  <line x1="86" y1="-72" x2="86" y2={-8 + Math.sin(time * 2.2 + 0.8) * 2.8} stroke="rgba(255,255,255,0.68)" strokeWidth="1.2" />
-                  <circle cx="86" cy={-8 + Math.sin(time * 2.2 + 0.8) * 2.8} r="4.2" fill="#eb5d52" />
-                  <rect x="20" y="96" width="44" height="10" rx="3" fill="#466b96" />
-                  <path d="M18 48 Q42 38 66 48 L68 100 L16 100 Z" fill="#d9e8f5" stroke="#99b8d4" strokeWidth="2" />
-                  <circle cx="42" cy="28" r="17" fill="#dfb293" />
-                  <path d="M25 26 Q42 8 59 26 Z" fill="#3a6696" />
-                  <rect x="25" y="24" width="38" height="5" rx="2.5" fill="#2d5278" />
+            {/* Fish shadows, 4 Bobbers & water ripple rings spread evenly across the shimmering lake */}
+            <svg className={styles.fishingBobberLayer} viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+              {/* School of gentle fish shadows gliding beneath translucent water */}
+              <g opacity="0.24" fill="#17384d">
+                <g className={styles.fishingFishShadow} style={{ animationDelay: '0s' }}>
+                  <ellipse cx="0" cy="240" rx="22" ry="6.5" />
+                  <polygon points="-20,240 -32,232 -32,248" />
                 </g>
-
-                {/* Distant extra angler RIGHT: uncle on folding stool beside tackle box */}
-                <g transform="translate(468, 180) scale(0.76)" opacity="0.9">
-                  <path d="M22 24 Q10 -44 -2 -74" fill="none" stroke="#855a34" strokeWidth="3.2" strokeLinecap="round" />
-                  <line x1="-2" y1="-74" x2="-2" y2={-12 + Math.sin(time * 2.0 + 2.1) * 2.6} stroke="rgba(255,255,255,0.68)" strokeWidth="1.2" />
-                  <circle cx="-2" cy={-12 + Math.sin(time * 2.0 + 2.1) * 2.6} r="4.2" fill="#eb5d52" />
-                  <rect x="74" y="84" width="32" height="22" rx="4" fill="#c96b4b" stroke="#8c422c" strokeWidth="2" />
-                  <rect x="18" y="96" width="46" height="10" rx="3" fill="#6b8064" />
-                  <path d="M14 48 Q40 36 68 48 L70 102 L12 102 Z" fill="#f5ebd6" stroke="#c8bda5" strokeWidth="2" />
-                  <circle cx="41" cy="26" r="18" fill="#d9ad8c" />
-                  <ellipse cx="41" cy="18" rx="28" ry="6.5" fill="#7a6856" />
+                <g className={styles.fishingFishShadowSlow} style={{ animationDelay: '-5s' }}>
+                  <ellipse cx="0" cy="215" rx="18" ry="5.5" />
+                  <polygon points="-16,215 -26,208 -26,222" />
                 </g>
-
-                {/* School of gentle fish shadows gliding beneath translucent water */}
-                <g opacity="0.28" fill="#17384d">
-                  <g className={styles.fishingFishShadow} style={{ transformOrigin: 'center', animationDelay: '0s' }}>
-                    <ellipse cx="0" cy="138" rx="16" ry="5.5" />
-                    <polygon points="-14,138 -24,131 -24,145" />
+              </g>
+              {[
+                { x: 155, y: 185, phase: 0.8, bite: false },
+                { x: 382, y: 170, phase: 0.0, bite: false },
+                { x: 618, y: 178, phase: 1.1, bite: fishingBite },
+                { x: 845, y: 192, phase: 2.1, bite: false },
+              ].map((b, idx) => {
+                const dy = b.bite ? Math.sin(time * 28) * 7 + 6 : Math.sin(time * 2.2 + b.phase) * 3;
+                return (
+                  <g key={idx}>
+                    <ellipse
+                      cx={b.x}
+                      cy={b.y}
+                      rx={b.bite ? 28 : 16}
+                      ry={b.bite ? 8 : 4.5}
+                      fill="none"
+                      stroke="rgba(255,255,255,0.78)"
+                      strokeWidth={b.bite ? 2.4 : 1.4}
+                    />
+                    <circle cx={b.x} cy={b.y + dy} r="5.5" fill="#eb5d52" />
+                    <circle cx={b.x} cy={b.y + dy + 2.4} r="3.2" fill="#fffaf2" />
                   </g>
-                  <g className={styles.fishingFishShadow} style={{ animationDelay: '-4.5s' }}>
-                    <ellipse cx="0" cy="162" rx="12" ry="4.5" />
-                    <polygon points="-11,162 -19,157 -19,167" />
-                  </g>
-                  <g className={styles.fishingFishShadowSlow} style={{ animationDelay: '-3s' }}>
-                    <ellipse cx="0" cy="126" rx="14" ry="5" />
-                    <polygon points="-13,126 -21,120 -21,132" />
-                  </g>
-                </g>
+                );
+              })}
+            </svg>
 
-                {/* Water ripple rings & bobbers on sparkling lake */}
-                <g>
-                  <ellipse cx="155" cy="96" rx="18" ry="5" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.6" />
-                  <circle cx="155" cy={93 + Math.sin(time * 2.5) * 3} r="5.5" fill="#eb5d52" />
-                  <circle cx="155" cy={96 + Math.sin(time * 2.5) * 3} r="3.6" fill="#fffaf2" />
+            {/* Small subtle reeds ONLY at far left/right corners so no faces are ever covered */}
+            <svg className={`${styles.fishingReedsLeft} ${styles.fishingReed}`} width="48" height="90" viewBox="0 0 48 90" aria-hidden="true">
+              <path d="M12 90 Q10 42 6 16 M24 90 Q28 48 34 26" stroke="#3c6e3b" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+              <ellipse cx="6" cy="14" rx="4.5" ry="12" fill="#6b4428" />
+            </svg>
+            <svg className={`${styles.fishingReedsRight} ${styles.fishingReed}`} width="48" height="90" viewBox="0 0 48 90" aria-hidden="true">
+              <path d="M36 90 Q38 40 42 16 M22 90 Q18 52 14 28" stroke="#3c6e3b" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+              <ellipse cx="42" cy="14" rx="4.5" ry="12" fill="#6b4428" />
+            </svg>
 
-                  {/* OUR bobber: plunges & splashes dynamically during a bite! */}
-                  <ellipse
-                    cx="396"
-                    cy="108"
-                    rx={fishingBite ? 28 : 16}
-                    ry={fishingBite ? 9 : 4.5}
+            {/* Full-width Wooden Fishing Pier Deck with low timber railing */}
+            <div className={styles.fishingPierDeck} aria-hidden="true">
+              <div className={styles.fishingPierRail} />
+            </div>
+
+            {/* ALL 4 Anglers spaced evenly, stools & feet grounded flush on the EXACT same wooden plank line! */}
+            <div className={styles.fishingDeckRow} aria-label="Ngồi câu cá cùng bạn bè trên bến cầu gỗ">
+              {/* 1. Young angler wearing baseball cap */}
+              <div className={styles.fishingAnglerSlot}>
+                <svg width="118" height="218" viewBox="0 0 118 218">
+                  <path d="M62 118 Q54 46 44 6" fill="none" stroke="#855a34" strokeWidth="3.2" strokeLinecap="round" />
+                  {/* Camp stool + legs touching exact deck y=214 */}
+                  <path d="M32 184 L26 214 M86 184 L92 214" stroke="#3f4a56" strokeWidth="4.6" strokeLinecap="round" />
+                  <rect x="28" y="176" width="62" height="10" rx="3" fill="#466b96" />
+                  {/* Angler rear silhouette */}
+                  <path d="M28 124 Q59 112 90 124 L92 178 L26 178 Z" fill="#d9e8f5" stroke="#99b8d4" strokeWidth="2" />
+                  <circle cx="59" cy="96" r="19" fill="#dfb293" />
+                  <path d="M40 94 Q59 72 78 94 Z" fill="#3a6696" />
+                  <rect x="38" y="92" width="44" height="6" rx="3" fill="#2d5278" />
+                </svg>
+              </div>
+
+              {/* 2. Straw-hat friend + bait bucket on deck */}
+              <div className={styles.fishingAnglerSlot}>
+                <svg width="136" height="222" viewBox="0 0 136 222">
+                  <path d="M64 120 Q56 46 48 6" fill="none" stroke="#855a34" strokeWidth="3.4" strokeLinecap="round" />
+                  {/* Bait bucket resting flush at y=218 */}
+                  <rect x="98" y="186" width="28" height="32" rx="4" fill="#89a8c4" stroke="#536e87" strokeWidth="1.8" />
+                  <path d="M100 188 Q112 174 124 188" fill="none" stroke="#42586c" strokeWidth="2" />
+                  {/* Camp stool + legs touching exact deck y=218 */}
+                  <path d="M26 188 L20 218 M80 188 L86 218" stroke="#3f4a56" strokeWidth="4.6" strokeLinecap="round" />
+                  <rect x="22" y="180" width="62" height="10" rx="3" fill="#5c8a72" />
+                  <path d="M22 126 Q53 114 84 126 L86 182 L20 182 Z" fill="#efe8d5" stroke="#c8bda5" strokeWidth="2" />
+                  <circle cx="53" cy="96" r="20" fill="#d9ad8c" />
+                  <ellipse cx="53" cy="88" rx="34" ry="8.5" fill="#e8c784" stroke="#b8924f" strokeWidth="1.8" />
+                  <path d="M31 86 Q53 62 75 86 Z" fill="#edd092" stroke="#b8924f" strokeWidth="1.8" />
+                  <path d="M33 83 Q53 86 73 83" fill="none" stroke="#c96b59" strokeWidth="3" />
+                </svg>
+              </div>
+
+              {/* 3. Our Character + loyal Golden Puppy sitting obediently beside on the wooden pier deck! */}
+              <div className={`${styles.fishingAnglerSlot} ${styles.fishingPlayerDogSlot}`}>
+                <svg width="180" height="222" viewBox="0 0 180 222" aria-label="Nhân vật chính và chú chó nhỏ ngồi câu cá">
+                  <path
+                    d={`M64 120 Q72 48 ${fishingBite ? 86 : 78} ${fishingBite ? 18 : 6}`}
                     fill="none"
-                    stroke="rgba(255,255,255,0.85)"
-                    strokeWidth={fishingBite ? 2.6 : 1.5}
-                    className={fishingBite ? styles.fishingBiteRing : ''}
+                    stroke="#855a34"
+                    strokeWidth="3.6"
+                    strokeLinecap="round"
                   />
-                  <circle
-                    cx="396"
-                    cy={105 + (fishingBite ? Math.sin(time * 28) * 6 + 6 : Math.sin(time * 2.1 + 1.1) * 2.8)}
-                    r="5.5"
-                    fill="#eb5d52"
-                  />
-                  <circle
-                    cx="396"
-                    cy={108 + (fishingBite ? Math.sin(time * 28) * 6 + 6 : Math.sin(time * 2.1 + 1.1) * 2.8)}
-                    r="3.4"
-                    fill="#fffaf2"
-                  />
-                </g>
-
-                {/* Fishing lines */}
-                <line x1="168" y1="24" x2="155" y2={93 + Math.sin(time * 2.5) * 3} stroke="rgba(255,255,255,0.72)" strokeWidth="1.4" />
-                <line
-                  x1="382"
-                  y1={fishingBite ? 38 : 30}
-                  x2="396"
-                  y2={105 + (fishingBite ? Math.sin(time * 28) * 6 + 6 : Math.sin(time * 2.1 + 1.1) * 2.8)}
-                  stroke="rgba(255,255,255,0.85)"
-                  strokeWidth="1.5"
-                />
-
-                {/* Fishing rods */}
-                <path d="M225 224 Q198 116 168 24" fill="none" stroke="#855a34" strokeWidth="4" strokeLinecap="round" />
-                <path
-                  d={`M328 228 Q352 122 382 ${fishingBite ? 38 : 30}`}
-                  fill="none"
-                  stroke="#855a34"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-
-                {/* Fishing bucket */}
-                <rect x="260" y="272" width="36" height="34" rx="6" fill="#89a8c4" stroke="#536e87" strokeWidth="2" />
-                <path d="M262 276 Q278 258 294 276" fill="none" stroke="#42586c" strokeWidth="2.4" />
-
-                {/* Friend (left) rear view */}
-                <g transform="translate(164, 186)">
-                  <rect x="14" y="96" width="56" height="12" rx="4" fill="#5c8a72" />
-                  <path d="M18 106 L12 136 M66 106 L72 136" stroke="#3f4a56" strokeWidth="5" strokeLinecap="round" />
-                  <path d="M12 48 Q42 36 72 48 L76 104 L8 104 Z" fill="#efe8d5" stroke="#c8bda5" strokeWidth="2" />
-                  <circle cx="42" cy="26" r="20" fill="#d9ad8c" />
-                  <ellipse cx="42" cy="18" rx="36" ry="9.5" fill="#e8c784" stroke="#b8924f" strokeWidth="2" />
-                  <path d="M18 16 Q42 -10 66 16 Z" fill="#edd092" stroke="#b8924f" strokeWidth="2" />
-                  <path d="M20 12 Q42 16 64 12" fill="none" stroke="#c96b59" strokeWidth="3.5" />
-                </g>
-
-                {/* Our Character (right) rear view — wears translucent rain poncho & wide hat when raining! */}
-                <g transform="translate(306, 190)">
-                  <rect x="14" y="94" width="54" height="12" rx="4" fill="#c97d5d" />
-                  <path d="M18 104 L12 134 M64 104 L70 134" stroke="#3f4a56" strokeWidth="5" strokeLinecap="round" />
-                  <path d="M14 48 Q41 38 68 48 L70 100 L12 100 Z" fill="#edf8f3" stroke="#9ad5bf" strokeWidth="2" />
-                  <path d="M14 68 H68" stroke="#64b89a" strokeWidth="4" />
-                  <circle cx="41" cy="24" r="19" fill="#4a3228" />
-                  <path d="M36 32 Q44 58 34 74 Q48 64 46 34 Z" fill="#3a251d" />
+                  {/* Camp stool + legs touching exact deck y=218 */}
+                  <path d="M34 188 L28 218 M88 188 L94 218" stroke="#3f4a56" strokeWidth="4.6" strokeLinecap="round" />
+                  <rect x="30" y="180" width="62" height="10" rx="3" fill="#c97d5d" />
+                  <path d="M32 128 Q61 116 90 128 L92 182 L30 182 Z" fill="#edf8f3" stroke="#9ad5bf" strokeWidth="2" />
+                  <path d="M32 148 H90" stroke="#64b89a" strokeWidth="4" />
+                  <circle cx="61" cy="96" r="19" fill="#4a3228" />
+                  <path d="M56 106 Q64 134 54 148 Q68 138 66 108 Z" fill="#3a251d" />
                   {isRaining && (
                     <g>
-                      {/* Translucent cozy rain poncho */}
                       <path
-                        d="M8 46 Q41 30 74 46 L82 108 Q41 116 0 108 Z"
+                        d="M26 126 Q61 110 96 126 L102 186 Q61 194 20 186 Z"
                         fill="rgba(220, 238, 255, 0.56)"
                         stroke="rgba(180, 214, 245, 0.85)"
                         strokeWidth="1.8"
                       />
-                      {/* Wide-brimmed summer rain hat */}
-                      <ellipse cx="41" cy="18" rx="34" ry="8.5" fill="#e8f3ff" stroke="#a6c6e3" strokeWidth="1.8" opacity="0.92" />
-                      <path d="M22 17 Q41 -4 60 17 Z" fill="#d8ebfc" stroke="#a6c6e3" strokeWidth="1.6" opacity="0.92" />
+                      <ellipse cx="61" cy="90" rx="32" ry="8" fill="#e8f3ff" stroke="#a6c6e3" strokeWidth="1.8" opacity="0.92" />
+                      <path d="M42 89 Q61 68 80 89 Z" fill="#d8ebfc" stroke="#a6c6e3" strokeWidth="1.6" opacity="0.92" />
                     </g>
                   )}
-                </g>
 
-                {/* Foreground swaying river reeds & cattails */}
-                <g className={styles.fishingReed} stroke="#3c6e3b" strokeWidth="3.2" fill="none" strokeLinecap="round">
-                  <path d="M28 330 Q22 260 14 218" />
-                  <path d="M46 330 Q52 272 60 236" />
-                  <ellipse cx="14" cy="212" rx="5.5" ry="16" fill="#6b4428" stroke="none" />
-                </g>
-                <g className={styles.fishingReed} style={{ animationDelay: '-1.4s' }} stroke="#3c6e3b" strokeWidth="3.2" fill="none" strokeLinecap="round">
-                  <path d="M518 330 Q526 266 534 222" />
-                  <path d="M500 330 Q494 278 488 240" />
-                  <ellipse cx="534" cy="216" rx="5.5" ry="15" fill="#6b4428" stroke="none" />
-                </g>
-              </svg>
+                  {/* Loyal golden puppy sitting peacefully facing the river, paws flush on pier deck y=218 */}
+                  <g transform="translate(114, 154)">
+                    <ellipse cx="26" cy="64" rx="22" ry="4" fill="rgba(48, 28, 14, 0.24)" />
+                    {/* Gently wagging tail seen from behind */}
+                    <path
+                      className={styles.fishingDogTail}
+                      d="M36 52 Q52 44 48 28"
+                      fill="none"
+                      stroke="#cf8c44"
+                      strokeWidth="6.5"
+                      strokeLinecap="round"
+                    />
+                    {/* Sitting golden body & back paws touching exact deck y=64 (154+64=218!) */}
+                    <ellipse cx="25" cy="46" rx="18" ry="19" fill="#e6a65c" />
+                    <ellipse cx="14" cy="61" rx="6" ry="3.5" fill="#d4914a" />
+                    <ellipse cx="36" cy="61" rx="6" ry="3.5" fill="#d4914a" />
+                    {/* Red collar */}
+                    <path d="M13 30 Q25 36 37 30" fill="none" stroke="#d95c48" strokeWidth="4.8" strokeLinecap="round" />
+                    {/* Cute head & floppy ears gazing out across the sparkling river */}
+                    <circle cx="25" cy="18" r="13.5" fill="#e6a65c" />
+                    <path d="M14 14 Q6 18 11 32 Q16 26 18 18 Z" fill="#cf8c44" />
+                    <path d="M36 14 Q44 18 39 32 Q34 26 32 18 Z" fill="#cf8c44" />
+                  </g>
+                </svg>
+              </div>
+
+              {/* 4. Uncle beside red tackle box resting flush on deck */}
+              <div className={styles.fishingAnglerSlot}>
+                <svg width="136" height="220" viewBox="0 0 136 220">
+                  <path d="M54 120 Q46 48 38 10" fill="none" stroke="#855a34" strokeWidth="3.2" strokeLinecap="round" />
+                  {/* Red tackle box resting flush at y=216 */}
+                  <rect x="92" y="186" width="38" height="30" rx="5" fill="#c96b4b" stroke="#8c422c" strokeWidth="2" />
+                  <path d="M100 186 Q111 174 122 186" fill="none" stroke="#7c3622" strokeWidth="2.4" />
+                  <path d="M24 186 L18 216 M78 186 L84 216" stroke="#3f4a56" strokeWidth="4.6" strokeLinecap="round" />
+                  <rect x="20" y="178" width="62" height="10" rx="3" fill="#6b8064" />
+                  <path d="M20 124 Q51 112 82 124 L84 180 L18 180 Z" fill="#f5ebd6" stroke="#c8bda5" strokeWidth="2" />
+                  <circle cx="51" cy="96" r="19" fill="#d9ad8c" />
+                  <ellipse cx="51" cy="88" rx="30" ry="7" fill="#7a6856" />
+                </svg>
+              </div>
             </div>
           </div>
         </div>
@@ -1480,6 +1503,8 @@ export function ParkCanvas({
             playerAction !== 'fishing' &&
             playerAction !== 'flying_kite' &&
             playerAction !== 'phone_booth' &&
+            playerAction !== 'painting' &&
+            playerAction !== 'bonfire' &&
             nearbySpot !== null)) && (
           <button
             type="button"

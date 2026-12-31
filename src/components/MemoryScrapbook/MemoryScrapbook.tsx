@@ -29,6 +29,18 @@ function MemoryIllustration({ id }: { id: MemoryId }) {
           <rect x="38" y="32" width="18" height="14" rx="2" fill="#fffaf5" stroke="#d66b8c" strokeWidth="1.2" />
         </svg>
       );
+    case 'spring-painting':
+      return (
+        <svg width="68" height="58" viewBox="0 0 68 58" aria-hidden="true">
+          <line x1="34" y1="8" x2="18" y2="54" stroke="#855b38" strokeWidth="3" strokeLinecap="round" />
+          <line x1="34" y1="8" x2="50" y2="54" stroke="#754e2e" strokeWidth="3" strokeLinecap="round" />
+          <rect x="14" y="12" width="40" height="30" rx="2" fill="#fbf6ed" stroke="#8a623f" strokeWidth="2.2" />
+          <rect x="17" y="15" width="34" height="14" fill="#cfe4f8" />
+          <rect x="17" y="29" width="34" height="10" fill="#a9d3ec" />
+          <circle cx="27" cy="24" r="6" fill="#f29ab5" />
+          <circle cx="43" cy="23" r="5.5" fill="#f9c2d3" />
+        </svg>
+      );
     case 'summer-ice_cream':
       return (
         <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
@@ -99,6 +111,17 @@ function MemoryIllustration({ id }: { id: MemoryId }) {
           <circle cx="28" cy="24" r="2.8" fill="#fffaf2" />
           <circle cx="35" cy="24" r="2.5" fill="#fffaf2" />
           <path d="M27 18 Q25 12 29 7 M35 16 Q37 10 33 5" fill="none" stroke="#9eb0c2" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 'winter-bonfire':
+      return (
+        <svg width="68" height="58" viewBox="0 0 68 58" aria-hidden="true">
+          <rect x="18" y="42" width="32" height="6" rx="3" fill="#5e3b22" transform="rotate(-10 34 45)" />
+          <rect x="18" y="42" width="32" height="6" rx="3" fill="#4f301b" transform="rotate(10 34 45)" />
+          <path d="M34 10 Q48 28 44 45 Q34 50 24 45 Q20 28 34 10 Z" fill="#eb6123" />
+          <path d="M34 20 Q42 32 40 44 Q34 48 28 44 Q26 32 34 20 Z" fill="#f7a02e" />
+          <path d="M34 30 Q39 38 37 44 Q34 46 31 44 Q29 38 34 30 Z" fill="#fff1a6" />
+          <ellipse cx="34" cy="49" rx="18" ry="4" fill="#6f7c8a" />
         </svg>
       );
   }
