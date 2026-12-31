@@ -458,6 +458,140 @@ export function useAmbientAudio(season: SeasonId, isRaining: boolean = false) {
     osc.stop(now + 1.7);
   }, []);
 
+  const playRotaryTicks = useCallback(
+    (digit: number) => {
+      const graph = ensureGraph();
+      if (!graph) return;
+      if (graph.ctx.state === 'suspended') {
+        void graph.ctx.resume();
+      }
+      // Classic rotary dial pulse return: 1..9 pulses, 0 = 10 pulses (fast gentle ticks)
+      const count = digit === 0 ? 10 : Math.max(1, Math.min(9, digit));
+      const now = graph.ctx.currentTime;
+      for (let i = 0; i < count; i += 1) {
+        const t = now + i * 0.052;
+        const src = graph.ctx.createBufferSource();
+        src.buffer = graph.noiseBuffer;
+
+        const filter = graph.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1650 + (i % 2) * 280;
+        filter.Q.value = 4.2;
+
+        const gain = graph.ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.068, t + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(graph.masterGain);
+        src.start(t, Math.random() * 1.5, 0.04);
+      }
+    },
+    [ensureGraph],
+  );
+
+  const playPhoneRing = useCallback(() => {
+    const graph = ensureGraph();
+    if (!graph) return;
+    if (graph.ctx.state === 'suspended') {
+      void graph.ctx.resume();
+    }
+    const now = graph.ctx.currentTime;
+    // Soft nostalgic brass double-bell ring ("reng... reng...")
+    [0, 0.62].forEach((offset) => {
+      const start = now + offset;
+      [880, 1140].forEach((freq) => {
+        const osc = graph.ctx.createOscillator();
+        const lfo = graph.ctx.createOscillator();
+        const lfoGain = graph.ctx.createGain();
+        const gain = graph.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        lfo.type = 'square';
+        lfo.frequency.value = 18;
+        lfoGain.gain.value = 0.012;
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.022, start + 0.025);
+        gain.gain.setValueAtTime(0.02, start + 0.36);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.44);
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(gain.gain);
+        osc.connect(gain);
+        gain.connect(graph.masterGain);
+
+        osc.start(start);
+        lfo.start(start);
+        osc.stop(start + 0.46);
+        lfo.stop(start + 0.46);
+      });
+    });
+  }, [ensureGraph]);
+
+  const playPhoneDial = useCallback(() => {
+    const graph = ensureGraph();
+    if (!graph) return;
+    if (graph.ctx.state === 'suspended') {
+      void graph.ctx.resume();
+    }
+    const now = graph.ctx.currentTime;
+    // Soft nostalgic rotary/DTMF-inspired warm chime sequence
+    const tonePairs: Array<[number, number]> = [
+      [697, 1209],
+      [770, 1336],
+      [852, 1477],
+      [440, 480],
+    ];
+    tonePairs.forEach(([f1, f2], i) => {
+      const start = now + i * 0.14;
+      const dur = i === 3 ? 0.42 : 0.09;
+      [f1, f2].forEach((freq) => {
+        const osc = graph.ctx.createOscillator();
+        const gain = graph.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.022, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        gain.connect(graph.masterGain);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      });
+    });
+  }, [ensureGraph]);
+
+  const playPageFlip = useCallback(() => {
+    if (!enabledRef.current) return;
+    const graph = graphRef.current;
+    if (!graph || graph.ctx.state !== 'running') return;
+
+    const now = graph.ctx.currentTime;
+    const src = graph.ctx.createBufferSource();
+    src.buffer = graph.noiseBuffer;
+
+    const filter = graph.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 1.1;
+    filter.frequency.setValueAtTime(1350, now);
+    filter.frequency.exponentialRampToValueAtTime(2950, now + 0.08);
+    filter.frequency.exponentialRampToValueAtTime(1250, now + 0.21);
+
+    const gain = graph.ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.055, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(graph.ambientGain);
+    src.start(now, Math.random() * 2, 0.24);
+  }, []);
+
   const playChime = useCallback(() => {
     if (!enabledRef.current && !musicEnabledRef.current) return;
     const graph = graphRef.current;
@@ -503,6 +637,10 @@ export function useAmbientAudio(season: SeasonId, isRaining: boolean = false) {
     playFootstep,
     playSkateRoll,
     playWindChime,
+    playRotaryTicks,
+    playPhoneRing,
+    playPhoneDial,
+    playPageFlip,
     playChime,
   };
 }

@@ -1,0 +1,835 @@
+.boothOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: fadeZoom 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.outsideAutumn {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7e8db0 0%, #dfa072 48%, #f7d49c 78%, #b37846 100%);
+  transition: background 1.2s ease;
+}
+
+.outsideSunset {
+  background: linear-gradient(180deg, #4b507f 0%, #c46d68 46%, #f2a46c 80%, #995836 100%);
+}
+
+.outsideNight {
+  background: linear-gradient(180deg, #101930 0%, #1e2f52 52%, #354769 80%, #2b2938 100%);
+}
+
+.outsideTrees {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  width: 100%;
+  height: 36%;
+  pointer-events: none;
+}
+
+.outsidePath {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, #c29e7e 0%, #9e7c60 100%);
+  border-top: 6px solid #e0c8b0;
+}
+
+.fallingLeaf {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px 10px 2px 10px;
+  opacity: 0.85;
+  animation: leafDrift 6.5s linear infinite;
+}
+
+.glassFrame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 32;
+  display: grid;
+  grid-template-columns: clamp(22px, 5vw, 58px) 1fr clamp(22px, 5vw, 58px);
+  grid-template-rows: clamp(32px, 8vh, 66px) 1fr clamp(54px, 12vh, 96px);
+}
+
+.frameWood {
+  background: linear-gradient(135deg, #8c2f2d 0%, #6b2220 100%);
+  box-shadow: inset 0 0 0 2px rgba(242, 198, 132, 0.25);
+}
+
+.glassMullionV {
+  position: absolute;
+  top: 8%;
+  bottom: 12%;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+  background: rgba(108, 34, 32, 0.55);
+  pointer-events: none;
+}
+
+.glassMullionH {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 42%;
+  height: 6px;
+  background: rgba(108, 34, 32, 0.45);
+  pointer-events: none;
+}
+
+.pendantGlow {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 280px;
+  height: 220px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 224, 138, 0.42) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 31;
+}
+
+.interiorProps {
+  position: absolute;
+  inset: 0;
+  z-index: 34;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 clamp(24px, 7vw, 108px) clamp(84px, 14vh, 126px);
+  pointer-events: none;
+}
+
+.phoneUnit {
+  pointer-events: auto;
+  position: relative;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(84, 48, 32, 0.28) 0%, rgba(72, 38, 24, 0.62) 100%);
+  border-bottom: 12px solid #754629;
+  box-shadow: 0 20px 44px rgba(18, 10, 6, 0.34);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.rotaryStage {
+  position: relative;
+  width: 214px;
+  height: 204px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.handsetButton {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0) rotate(0deg);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 6;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 10px rgba(24, 10, 8, 0.35));
+}
+
+.handsetLifted {
+  transform: translateX(-50%) translateY(-22px) rotate(-11deg);
+}
+
+.handsetRinging {
+  animation: handsetRing 0.14s ease-in-out infinite;
+}
+
+.cordSvg {
+  position: absolute;
+  left: -4px;
+  top: 32px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.phoneBody {
+  position: relative;
+  width: 186px;
+  height: 158px;
+  border-radius: 56px 56px 26px 26px;
+  background:
+    radial-gradient(ellipse at 34% 22%, rgba(255, 248, 232, 0.42) 0%, transparent 48%),
+    linear-gradient(180deg, #9c3336 0%, #7d2326 68%, #5e181a 100%);
+  border: 2px solid rgba(242, 206, 152, 0.42);
+  box-shadow:
+    inset 0 6px 14px rgba(255, 214, 184, 0.25),
+    0 10px 22px rgba(22, 10, 8, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  z-index: 5;
+}
+
+.cradleProngs {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 108px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cradleProng {
+  width: 22px;
+  height: 16px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #e5c384 0%, #b58c4c 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.numberDisplay {
+  width: 122px;
+  height: 22px;
+  border-radius: 6px;
+  background: #f5ebd4;
+  border: 1.5px solid #c9a774;
+  color: #4a2a1e;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 4px rgba(84, 52, 28, 0.2);
+  margin-bottom: 5px;
+}
+
+/* Interactive Circular Rotary Dial */
+.dialPlateWrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #f6ebd4;
+  border: 4px solid #d4af70;
+  box-shadow:
+    inset 0 2px 8px rgba(72, 46, 26, 0.22),
+    0 5px 14px rgba(24, 10, 8, 0.38);
+  touch-action: none;
+}
+
+.dialNumbersStatic {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dialStaticDigit {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #3f241c;
+}
+
+.dialWheel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 245, 0.16) 0%, rgba(255, 246, 224, 0.3) 56%, rgba(186, 152, 106, 0.38) 100%);
+  transform-origin: center center;
+  will-change: transform;
+  cursor: grab;
+}
+
+.dialWheel:active {
+  cursor: grabbing;
+}
+
+.dialWheelSnap {
+  transition: transform 0.56s cubic-bezier(0.24, 0.9, 0.36, 1);
+}
+
+.dialWheelSpinForward {
+  transition: transform 0.24s cubic-bezier(0.4, 0.1, 0.7, 1);
+}
+
+.dialHoleBtn {
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  margin-left: -10.5px;
+  margin-top: -10.5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(98, 62, 34, 0.48);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 2px 4px rgba(56, 32, 16, 0.25);
+  cursor: grab;
+  padding: 0;
+  touch-action: none;
+}
+
+.dialHoleBtn:hover {
+  background: rgba(255, 232, 186, 0.45);
+}
+
+.dialCenterCap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fbf3e2 0%, #e0c9a2 100%);
+  border: 2px solid #c79f62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #7c3520;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(48, 28, 16, 0.22);
+}
+
+/* Brass Finger Stop at +35 deg */
+.fingerStop {
+  position: absolute;
+  right: 6px;
+  bottom: 22px;
+  width: 18px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f2d494 0%, #b88b48 100%);
+  border: 1px solid #7c5828;
+  transform: rotate(35deg);
+  pointer-events: none;
+  z-index: 7;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.phoneActionRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.phoneMiniBtn {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 228, 192, 0.38);
+  background: rgba(255, 244, 226, 0.18);
+  color: #fff6e8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.phoneMiniBtn:hover {
+  background: rgba(255, 244, 226, 0.3);
+}
+
+.phoneCallBtn {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: #d97a34;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(20, 10, 6, 0.28);
+  transition: filter 0.18s ease;
+}
+
+.phoneCallBtn:hover {
+  filter: brightness(1.08);
+}
+
+.bookShelf {
+  pointer-events: auto;
+  width: 196px;
+  background: rgba(66, 32, 26, 0.88);
+  border: 2px solid rgba(235, 196, 138, 0.45);
+  border-radius: 20px;
+  padding: 16px;
+  color: #fff6e8;
+  box-shadow: 0 18px 42px rgba(18, 10, 8, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+@keyframes handsetRing {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(-22px) rotate(-14deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-24px) rotate(-7deg);
+  }
+}
+
+.actionBtn {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: none;
+  background: #d97a34;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.actionBtn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.bookSpines {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 76px;
+  width: 100%;
+  padding: 8px 10px 0;
+  border-bottom: 6px solid #a8764c;
+  background: rgba(255, 242, 222, 0.08);
+  border-radius: 10px;
+}
+
+.bookSpine {
+  border: none;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.bookSpine:hover {
+  transform: translateY(-5px);
+}
+
+.voiceSubtitle {
+  position: fixed;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  width: min(90vw, 520px);
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: rgba(255, 250, 240, 0.94);
+  border: 1.5px solid rgba(200, 112, 58, 0.36);
+  color: #3e281d;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 14px 36px rgba(18, 12, 10, 0.2);
+  animation: topSubtitlePop 0.32s ease;
+}
+
+@keyframes topSubtitlePop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.bookBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  background: rgba(24, 16, 12, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: backdropFade 0.22s ease;
+}
+
+.bookStage {
+  position: relative;
+  width: min(92vw, 440px);
+  perspective: 1200px;
+}
+
+.agedPage {
+  position: relative;
+  min-height: 360px;
+  padding: 34px 28px 24px 36px;
+  border-radius: 4px 12px 12px 4px;
+  color: #3f2b1c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  background:
+    /* Subtle left spine crease shading */
+    linear-gradient(90deg, rgba(102, 68, 38, 0.24) 0%, rgba(128, 90, 52, 0.08) 14px, transparent 34px),
+    /* Soft ruled paper lines */
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 29px,
+      rgba(148, 114, 78, 0.14) 29px 30px
+    ),
+    /* Warm aged paper gradient fading to lightly browned edges */
+    radial-gradient(ellipse at 50% 44%, #f8efe0 0%, #f6ebd8 58%, #e5d2b5 100%);
+  border: 1px solid rgba(154, 118, 82, 0.38);
+  border-left: 5px solid #6f422b;
+  /* Stacked paper page edges on right & bottom */
+  box-shadow:
+    3px 2px 0 #efe2ca,
+    6px 4px 0 #d9c3a3,
+    9px 6px 0 #efe2ca,
+    12px 8px 0 #c9b08e,
+    18px 22px 44px rgba(18, 10, 6, 0.42);
+  overflow: visible;
+}
+
+/* Wine-red ribbon bookmark draped from top edge */
+.bookmarkRibbon {
+  position: absolute;
+  top: -6px;
+  right: 36px;
+  width: 18px;
+  height: 54px;
+  background: linear-gradient(180deg, #9c333b 0%, #7c242b 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow: 2px 4px 10px rgba(32, 12, 10, 0.28);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* 3D Virtual Flipping Leaf Overlay */
+.flipLeaf {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    linear-gradient(90deg, rgba(96, 62, 34, 0.22) 0%, transparent 24%),
+    linear-gradient(135deg, #faf1e2 0%, #e7d4b6 100%);
+  border: 1px solid rgba(154, 118, 82, 0.3);
+  box-shadow: 10px 0 28px rgba(30, 18, 10, 0.22);
+}
+
+.flipNext {
+  animation: pageTurnForward 0.52s cubic-bezier(0.26, 0.85, 0.36, 1) forwards;
+}
+
+.flipPrev {
+  animation: pageTurnBackward 0.52s cubic-bezier(0.26, 0.85, 0.36, 1) forwards;
+}
+
+.pageShadowSweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  pointer-events: none;
+  z-index: 3;
+  animation: sweepShade 0.52s ease forwards;
+}
+
+.pressedLeaf {
+  position: absolute;
+  right: 16px;
+  bottom: 52px;
+  opacity: 0.56;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+.bookContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quoteTitle {
+  margin: 0;
+  padding-right: 36px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #7c3520;
+  line-height: 1.3;
+}
+
+.quoteAuthor {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #84644b;
+  letter-spacing: 0.02em;
+}
+
+.quoteRule {
+  width: 56px;
+  height: 1.5px;
+  margin: 4px 0 8px;
+  background: rgba(142, 92, 54, 0.38);
+}
+
+.quoteText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #3f2b1c;
+}
+
+.pageFooter {
+  position: relative;
+  z-index: 2;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(142, 102, 66, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pageNavBtn {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 94, 58, 0.34);
+  background: rgba(255, 250, 240, 0.72);
+  color: #633c22;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.pageNavBtn:hover {
+  background: rgba(255, 252, 245, 0.96);
+  transform: translateY(-1px);
+}
+
+.pageNumber {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7c5f46;
+  white-space: nowrap;
+}
+
+.closeBookBtn {
+  min-height: 40px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 232, 200, 0.48);
+  background: rgba(88, 42, 30, 0.9);
+  color: #fff5e6;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(18, 10, 6, 0.32);
+  transition: filter 0.18s ease, transform 0.15s ease;
+}
+
+.closeBookBtn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageTurnForward {
+  0% {
+    opacity: 0.96;
+    transform: rotateY(0deg);
+    box-shadow: 4px 0 18px rgba(42, 24, 10, 0.18);
+  }
+  45% {
+    opacity: 0.98;
+    box-shadow: 24px 0 38px rgba(42, 24, 10, 0.34);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-180deg);
+    box-shadow: -8px 0 18px rgba(42, 24, 10, 0.1);
+  }
+}
+
+@keyframes pageTurnBackward {
+  0% {
+    opacity: 0.96;
+    transform: rotateY(-180deg);
+    box-shadow: -10px 0 22px rgba(42, 24, 10, 0.24);
+  }
+  50% {
+    opacity: 0.98;
+    box-shadow: 20px 0 36px rgba(42, 24, 10, 0.32);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(0deg);
+    box-shadow: 2px 0 12px rgba(42, 24, 10, 0.08);
+  }
+}
+
+@keyframes sweepShade {
+  0% {
+    background: linear-gradient(90deg, rgba(64, 38, 18, 0.24) 0%, transparent 40%);
+    opacity: 0.8;
+  }
+  50% {
+    background: linear-gradient(90deg, rgba(64, 38, 18, 0.3) 0%, transparent 72%);
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes leafDrift {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(82vh) translateX(-90px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes subtitlePop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .interiorProps {
+    padding: 0 14px 96px;
+    gap: 8px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .phoneUnit {
+    width: 214px;
+    padding: 8px 8px 12px;
+    transform: scale(0.88);
+    transform-origin: left bottom;
+  }
+
+  .bookShelf {
+    width: 146px;
+    padding: 10px;
+  }
+
+  .voiceSubtitle {
+    top: 138px;
+    font-size: 0.8rem;
+    padding: 10px 14px;
+  }
+
+  .agedPage {
+    min-height: 320px;
+    padding: 28px 18px 18px 24px;
+  }
+
+  .pageNavBtn {
+    padding: 0 9px;
+    font-size: 0.68rem;
+  }
+
+  .pageNumber {
+    font-size: 0.66rem;
+  }
+
+  .quoteText {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+}

@@ -237,68 +237,118 @@ export function BackgroundPassers({ worldX, time, season, onSkatePass }: Backgro
         </svg>
       </div>
 
-      {/* Boats gliding across the sparkling river */}
+      {/* River surface: boats in Spring/Summer/Autumn, GRACEFUL ICE SKATERS in Winter! */}
       <div className={styles.riverLayer}>
-        {/* Cozy sailboat */}
-        <svg
-          className={styles.boat}
-          style={{ left: `${boat1X}%`, transform: `translateY(${bob1}px)` }}
-          width="74"
-          height="58"
-          viewBox="0 0 74 58"
-        >
-          {/* Wake ripple */}
-          <path
-            className={styles.rippleLine}
-            d="M2 48 Q18 45 36 48 Q54 51 68 47"
-            fill="none"
-            stroke="rgba(255,255,255,0.65)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <line x1="36" y1="8" x2="36" y2="39" stroke="#6c5648" strokeWidth="2" />
-          {/* Sail */}
-          <path d="M37 10 L57 36 L37 36 Z" fill="#fffaf2" opacity="0.92" />
-          <path d="M35 14 L21 36 L35 36 Z" fill={accent} opacity="0.72" />
-          {/* Hull */}
-          <path d="M12 37 L62 37 L55 46 L19 46 Z" fill={BOAT_HULL[season]} />
-          <path d="M14 37 L60 37 L58 39 L16 39 Z" fill="rgba(255,255,255,0.35)" />
-        </svg>
+        {season === 'winter' ? (
+          <>
+            {[
+              { x: wrapPercent(18 + time * 3.8 - worldX * 0.025), bottom: '28%', dir: 1, scarf: '#c93e44', scale: 0.92, phase: 0 },
+              { x: wrapPercent(74 - time * 3.1 - worldX * 0.025), bottom: '48%', dir: -1, scarf: '#3a7a9e', scale: 0.78, phase: 1.5 },
+              { x: wrapPercent(52 + time * 2.5 - worldX * 0.025), bottom: '18%', dir: 1, scarf: '#d98c42', scale: 1.0, phase: 2.8 },
+            ].map((sk, idx) => {
+              const lean = Math.sin(time * 2.8 + sk.phase) * 5;
+              const stride = Math.sin(time * 3.2 + sk.phase) * 6;
+              return (
+                <svg
+                  key={`skater-${idx}`}
+                  className={styles.boat}
+                  style={{
+                    left: `${sk.x}%`,
+                    bottom: sk.bottom,
+                    transform: `scaleX(${sk.dir * sk.scale}) scaleY(${sk.scale}) rotate(${lean}deg)`,
+                  }}
+                  width="76"
+                  height="54"
+                  viewBox="0 0 76 54"
+                  aria-hidden="true"
+                >
+                  {/* Soft translucent skate trail etched on ice */}
+                  <path
+                    d="M2 49 Q20 47 38 49"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.72)"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                  {/* Skater silhouette leaning forward gracefully */}
+                  <circle cx="44" cy="11" r="4.4" fill="#3a4c66" />
+                  <path d="M36 17 L47 17 L44 30 L34 30 Z" fill="#2d3e56" />
+                  {/* Fluttering winter scarf */}
+                  <path d={`M38 17 Q26 ${16 + Math.sin(time * 4 + idx) * 2} 18 ${20 + Math.sin(time * 4 + idx) * 2}`} stroke={sk.scarf} strokeWidth="2.8" fill="none" strokeLinecap="round" />
+                  {/* Outstretched balancing arms */}
+                  <path d="M37 19 L25 22 M46 19 L58 17" stroke="#3a4c66" strokeWidth="2.6" strokeLinecap="round" />
+                  {/* Gliding legs + ice skate blades */}
+                  <path d={`M36 29 L${26 + stride} 44 M42 29 L${48 - stride * 0.6} 44`} stroke="#2b3645" strokeWidth="3.2" strokeLinecap="round" />
+                  <line x1={21 + stride} y1="46" x2={32 + stride} y2="46" stroke="#d8ecfc" strokeWidth="1.8" />
+                  <line x1={44 - stride * 0.6} y1="46" x2={55 - stride * 0.6} y2="46" stroke="#d8ecfc" strokeWidth="1.8" />
+                </svg>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            {/* Cozy sailboat */}
+            <svg
+              className={styles.boat}
+              style={{ left: `${boat1X}%`, transform: `translateY(${bob1}px)` }}
+              width="74"
+              height="58"
+              viewBox="0 0 74 58"
+            >
+              {/* Wake ripple */}
+              <path
+                className={styles.rippleLine}
+                d="M2 48 Q18 45 36 48 Q54 51 68 47"
+                fill="none"
+                stroke="rgba(255,255,255,0.65)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <line x1="36" y1="8" x2="36" y2="39" stroke="#6c5648" strokeWidth="2" />
+              {/* Sail */}
+              <path d="M37 10 L57 36 L37 36 Z" fill="#fffaf2" opacity="0.92" />
+              <path d="M35 14 L21 36 L35 36 Z" fill={accent} opacity="0.72" />
+              {/* Hull */}
+              <path d="M12 37 L62 37 L55 46 L19 46 Z" fill={BOAT_HULL[season]} />
+              <path d="M14 37 L60 37 L58 39 L16 39 Z" fill="rgba(255,255,255,0.35)" />
+            </svg>
 
-        {/* Small wooden rowboat */}
-        <svg
-          className={styles.boat}
-          style={{
-            left: `${boat2X}%`,
-            bottom: '54%',
-            transform: `scaleX(-0.78) scaleY(0.78) translateY(${bob2}px)`,
-            opacity: 0.78,
-          }}
-          width="64"
-          height="36"
-          viewBox="0 0 64 36"
-        >
-          <path
-            d="M2 28 Q20 26 40 28 Q54 30 62 27"
-            fill="none"
-            stroke="rgba(255,255,255,0.55)"
-            strokeWidth="1.4"
-          />
-          {/* Rower silhouette */}
-          <circle cx="31" cy="11" r="3.4" fill={primary} />
-          <path d="M27.5 16 Q31 15 34.5 16 L35 22 L27 22 Z" fill={primary} />
-          {/* Oar */}
-          <line
-            x1="31"
-            y1="19"
-            x2="21"
-            y2={27 + Math.sin(time * 2.2) * 3}
-            stroke="#5e4535"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <path d="M10 21 L54 21 L47 28 L17 28 Z" fill={BOAT_HULL[season]} />
-        </svg>
+            {/* Small wooden rowboat */}
+            <svg
+              className={styles.boat}
+              style={{
+                left: `${boat2X}%`,
+                bottom: '54%',
+                transform: `scaleX(-0.78) scaleY(0.78) translateY(${bob2}px)`,
+                opacity: 0.78,
+              }}
+              width="64"
+              height="36"
+              viewBox="0 0 64 36"
+            >
+              <path
+                d="M2 28 Q20 26 40 28 Q54 30 62 27"
+                fill="none"
+                stroke="rgba(255,255,255,0.55)"
+                strokeWidth="1.4"
+              />
+              {/* Rower silhouette */}
+              <circle cx="31" cy="11" r="3.4" fill={primary} />
+              <path d="M27.5 16 Q31 15 34.5 16 L35 22 L27 22 Z" fill={primary} />
+              {/* Oar */}
+              <line
+                x1="31"
+                y1="19"
+                x2="21"
+                y2={27 + Math.sin(time * 2.2) * 3}
+                stroke="#5e4535"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path d="M10 21 L54 21 L47 28 L17 28 Z" fill={BOAT_HULL[season]} />
+            </svg>
+          </>
+        )}
       </div>
     </div>
   );

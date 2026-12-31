@@ -185,6 +185,65 @@ function KiteFieldMarker({ season }: { season: 'summer' | 'autumn' }) {
   );
 }
 
+function AutumnPhoneBooth({ isWarmGlow }: { isWarmGlow: boolean }) {
+  return (
+    <svg width="86" height="162" viewBox="0 0 86 162" aria-label="Bốt điện thoại cổ điển mùa thu">
+      <ellipse cx="43" cy="154" rx="34" ry="6" fill="rgba(54, 34, 24, 0.28)" />
+      {/* Warm golden interior glow */}
+      <rect x="18" y="28" width="50" height="114" fill={isWarmGlow ? 'rgba(255, 224, 138, 0.56)' : 'rgba(255, 238, 198, 0.36)'} />
+      {/* Tiny bookshelf & phone silhouette visible through clear glass */}
+      <rect x="24" y="82" width="16" height="22" rx="2" fill="#463226" opacity="0.65" />
+      <rect x="50" y="96" width="12" height="18" fill="#c98548" opacity="0.72" />
+      <circle cx="43" cy="40" r={isWarmGlow ? 16 : 9} fill="rgba(255, 226, 138, 0.65)" />
+      <circle cx="43" cy="40" r="3.4" fill="#fff7c2" />
+
+      {/* Crimson vintage frame */}
+      <rect x="14" y="22" width="58" height="130" rx="3" fill="none" stroke="#8f2f2d" strokeWidth="6" />
+      <rect x="10" y="16" width="66" height="10" rx="4" fill="#7a2624" />
+      <path d="M12 16 Q43 2 74 16 Z" fill="#8f2f2d" />
+      <rect x="18" y="26" width="50" height="12" fill="#7a2624" />
+      <text x="43" y="34.5" textAnchor="middle" fontSize="6.6" fontWeight="700" fill="#fce8c8" letterSpacing="0.8">
+        TELEPHONE
+      </text>
+      {/* Glass pane mullions */}
+      <line x1="43" y1="38" x2="43" y2="149" stroke="#8f2f2d" strokeWidth="2.6" />
+      <line x1="17" y1="74" x2="69" y2="74" stroke="#8f2f2d" strokeWidth="2.4" />
+      <line x1="17" y1="112" x2="69" y2="112" stroke="#8f2f2d" strokeWidth="2.4" />
+      {/* Base kickplate */}
+      <rect x="14" y="136" width="58" height="16" fill="#7a2624" />
+    </svg>
+  );
+}
+
+function ExtraShoreAngler({
+  time,
+  hatColor,
+  shirtColor,
+  seed,
+}: {
+  time: number;
+  hatColor: string;
+  shirtColor: string;
+  seed: number;
+}) {
+  const bobberY = 8 + Math.sin(time * 2.2 + seed) * 2.4;
+  return (
+    <svg width="88" height="106" viewBox="0 0 88 106" aria-hidden="true">
+      {/* Fishing line + bobber over the lake */}
+      <line x1="68" y1="12" x2="68" y2={bobberY + 24} stroke="rgba(255,255,255,0.7)" strokeWidth="1" />
+      <circle cx="68" cy={bobberY + 23} r="2.6" fill="#eb5d52" />
+      <path d="M46 62 Q58 34 68 12" fill="none" stroke="#8a623c" strokeWidth="2" strokeLinecap="round" />
+      {/* Stool & angler rear silhouette */}
+      <rect x="28" y="80" width="24" height="5" rx="2" fill="#4f6d8c" />
+      <path d="M31 84 L28 99 M49 84 L52 99" stroke="#46505c" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M29 58 Q40 54 51 58 L53 81 L27 81 Z" fill={shirtColor} />
+      <circle cx="40" cy="48" r="8.5" fill="#dfad8d" />
+      <path d="M31 46 Q40 36 49 46 Z" fill={hatColor} />
+      <rect x="31" y="45" width="22" height="3" rx="1.5" fill={hatColor} />
+    </svg>
+  );
+}
+
 function WinterCocoaCart({ isWarmGlow }: { isWarmGlow: boolean }) {
   return (
     <svg width="156" height="150" viewBox="0 0 156 150" aria-label="Xe Cacao Nóng và Bánh Quế">
@@ -744,7 +803,7 @@ export function SeasonProps({
         );
       })()}
 
-      {/* Summer NPC Fishing Friend by the lake */}
+      {/* Summer NPC Fishing Friend + 2 extra weekend anglers along the riverside railing */}
       {(() => {
         const segIdx = SEASON_ORDER.indexOf('summer');
         const act = SEASON_ACTIVITIES.summer.find((a) => a.kind === 'fishing')!;
@@ -752,21 +811,58 @@ export function SeasonProps({
         const delta = getWrappedDelta(fishWorldX, worldX);
         if (Math.abs(delta) > viewBuffer) return null;
         return (
-          <div className={`${styles.propItem} ${styles.fishingNpcProp}`} style={{ left: `calc(44% + ${delta}px)` }}>
+          <>
+            <div className={`${styles.propItem} ${styles.fishingNpcProp}`} style={{ left: `calc(44% + ${delta - 110}px)` }}>
+              <ExtraShoreAngler time={time} hatColor="#466b96" shirtColor="#d9e8f5" seed={1.2} />
+            </div>
+            <div className={`${styles.propItem} ${styles.fishingNpcProp}`} style={{ left: `calc(44% + ${delta}px)` }}>
+              <button
+                type="button"
+                className={styles.propButton}
+                onClick={() =>
+                  onInteractActivity({
+                    id: 'summer-fishing',
+                    type: 'activity',
+                    worldX: fishWorldX,
+                    activityKind: 'fishing',
+                  })
+                }
+                aria-label="Câu cá cùng bạn bên hồ"
+              >
+                <SummerFishingNpc time={time} />
+              </button>
+            </div>
+            <div className={`${styles.propItem} ${styles.fishingNpcProp}`} style={{ left: `calc(44% + ${delta + 115}px)` }}>
+              <ExtraShoreAngler time={time} hatColor="#6e8c58" shirtColor="#f5ebd6" seed={2.7} />
+            </div>
+          </>
+        );
+      })()}
+
+      {/* Autumn Vintage Phone Booth & Little Free Library */}
+      {(() => {
+        const segIdx = SEASON_ORDER.indexOf('autumn');
+        const act = SEASON_ACTIVITIES.autumn.find((a) => a.kind === 'phone_booth');
+        if (!act) return null;
+        const phoneWorldX = segIdx * SEASON_LENGTH + act.localX;
+        const delta = getWrappedDelta(phoneWorldX, worldX);
+        if (Math.abs(delta) > viewBuffer) return null;
+        return (
+          <div className={`${styles.propItem} ${styles.cartProp}`} style={{ left: `calc(44% + ${delta}px)` }}>
             <button
               type="button"
               className={styles.propButton}
               onClick={() =>
                 onInteractActivity({
-                  id: 'summer-fishing',
+                  id: 'autumn-phone_booth',
                   type: 'activity',
-                  worldX: fishWorldX,
-                  activityKind: 'fishing',
+                  worldX: phoneWorldX,
+                  activityKind: 'phone_booth',
                 })
               }
-              aria-label="Câu cá cùng bạn bên hồ"
+              aria-label="Vào bốt điện thoại cổ điển mùa thu"
             >
-              <SummerFishingNpc time={time} />
+              <AutumnPhoneBooth isWarmGlow={isWarmGlow} />
             </button>
           </div>
         );

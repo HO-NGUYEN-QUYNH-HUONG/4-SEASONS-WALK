@@ -107,6 +107,47 @@ export const COCOA_FLAVORS: Array<{ id: CocoaFlavor; label: string; color: strin
   { id: 'dark_choco', label: 'Socola Đen', color: '#4d2b1c', desc: 'Đậm vị ấm nồng giữa trời tuyết' },
 ];
 
+export const PHONE_MESSAGES: string[] = [
+  'Alo, hôm nay bạn đã vất vả rồi, đi dạo chậm lại một chút nhé...',
+  'Đừng quên uống một ngụm nước ấm và thả lỏng hai vai xuống nào.',
+  'Không sao nếu hôm nay chưa làm xong hết mọi thứ, ngày mai nắng vẫn lên.',
+  'Có những chiều thu yên ắng chỉ để nhắc rằng bạn đã làm rất tốt rồi.',
+  'Nếu lòng đang ồn ào quá, hãy đứng lại nghe tiếng lá rơi vài giây nhé.',
+];
+
+export const BOOK_QUOTES: Array<{ title: string; author: string; text: string }> = [
+  {
+    title: 'Mùa thu đi qua phố nhỏ',
+    author: 'Ghi chép bên đường',
+    text: 'Mùa thu không vội vàng. Chiếc lá nào rời cành cũng xoay nhẹ một vòng như lời chào dịu dàng.',
+  },
+  {
+    title: 'Sổ tay của những buổi chiều chậm',
+    author: 'Khuyết danh',
+    text: 'Hạnh phúc đôi khi chỉ là một chiếc ghế gỗ khô, một trang sách cũ và tiếng gió khẽ gõ vào cửa kính.',
+  },
+  {
+    title: 'Trạm đọc cuối phố',
+    author: 'Tạp văn thu',
+    text: 'Mỗi quyển sách để lại trên kệ công cộng là một cái ôm lặng lẽ gửi cho người ghé sau.',
+  },
+  {
+    title: 'Ánh đèn vàng trước giờ tối',
+    author: 'Nhật ký mùa lá',
+    text: 'Khi trời bắt đầu se lạnh, ánh đèn vàng sau khung kính bỗng trở nên ấm áp hơn gấp nhiều lần.',
+  },
+  {
+    title: 'Hương trà bên sông cũ',
+    author: 'Thư gửi tháng mười',
+    text: 'Có những buổi chiều chẳng cần đi đâu xa, chỉ ngồi yên lắng nghe dòng nước cũng đủ thấy lòng nhẹ bẫng.',
+  },
+  {
+    title: 'Những điều ở lại',
+    author: 'Bút ký công viên',
+    text: 'Người đi rồi, lá rơi rồi, nhưng cảm giác bình yên của khoảnh khắc mình thật sự dừng lại thì còn mãi.',
+  },
+];
+
 export const MEMORY_CATALOG: MemoryCatalogItem[] = [
   {
     id: 'spring-cat',
@@ -163,6 +204,14 @@ export const MEMORY_CATALOG: MemoryCatalogItem[] = [
     diaryLine: 'Ngước nhìn cánh diều chao liệng giữa trời thu cam vàng.',
     hint: 'Tới Bãi Thả Diều ven sông vào Mùa Thu.',
     accent: '#d97a34',
+  },
+  {
+    id: 'autumn-phone',
+    season: 'autumn',
+    title: 'Bốt điện thoại mùa thu',
+    diaryLine: 'Nghe một lời nhắn dịu dàng và đọc trang sách nhỏ sau khung kính.',
+    hint: 'Ghé bốt điện thoại cổ điển ở Mùa Thu.',
+    accent: '#a84a3c',
   },
   {
     id: 'winter-snowman',
@@ -358,6 +407,14 @@ export const SEASON_ACTIVITIES: Record<SeasonId, SeasonActivityDefinition[]> = {
       localX: 465,
       label: 'Mua bánh',
       hint: 'Quầy bánh nóng kèm túi giấy kraft xinh xắn',
+    },
+    {
+      id: 'phone_booth',
+      season: 'autumn',
+      kind: 'phone_booth',
+      localX: 1180,
+      label: 'Vào bốt điện thoại',
+      hint: 'Nghe lời nhắn thoại & đọc kệ sách mini mùa thu',
     },
     {
       id: 'kite',

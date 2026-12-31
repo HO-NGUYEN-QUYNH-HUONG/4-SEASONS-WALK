@@ -2,10 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { FishLogModal } from './components/FishLogModal/FishLogModal';
 import { MemoryScrapbook } from './components/MemoryScrapbook/MemoryScrapbook';
 import { ParkCanvas } from './components/ParkCanvas/ParkCanvas';
+import { PhoneBoothView } from './components/PhoneBoothView/PhoneBoothView';
 import { SeasonActivityModal } from './components/SeasonActivityModal/SeasonActivityModal';
 import { SeasonHud } from './components/SeasonHud/SeasonHud';
 import { TouchControls } from './components/TouchControls/TouchControls';
 import { WeatherWidget } from './components/WeatherWidget/WeatherWidget';
+import { BOOK_QUOTES } from './constants/seasons';
 import { useAmbientAudio } from './hooks/useAmbientAudio';
 import { useIdleTimer } from './hooks/useIdleTimer';
 import { useParkLoop } from './hooks/useParkLoop';
@@ -15,6 +17,8 @@ function App() {
   const [currentSeason, setCurrentSeason] = useState<SeasonId>('spring');
   const [showSeasonBanner, setShowSeasonBanner] = useState(true);
   const [showLapBanner, setShowLapBanner] = useState(false);
+  const [phoneMessageIndex, setPhoneMessageIndex] = useState<number | null>(null);
+  const [bookQuoteIndex, setBookQuoteIndex] = useState<number | null>(null);
   const bannerTimerRef = useRef<number | null>(null);
   const lapTimerRef = useRef<number | null>(null);
   const isIdle = useIdleTimer(3000);
@@ -30,8 +34,34 @@ function App() {
     playFootstep,
     playSkateRoll,
     playWindChime,
+    playRotaryTicks,
+    playPhoneRing,
+    playPhoneDial,
+    playPageFlip,
     playChime,
   } = useAmbientAudio(currentSeason, isRainingView);
+
+  const handleDialPhone = useCallback(() => {
+    playPhoneDial();
+    setBookQuoteIndex(null);
+    setPhoneMessageIndex((prev) => (prev === null ? 0 : prev + 1));
+  }, [playPhoneDial]);
+
+  const handleOpenBook = useCallback(() => {
+    playPageFlip();
+    setBookQuoteIndex((prev) => (prev === null ? 0 : (prev + 1) % BOOK_QUOTES.length));
+  }, [playPageFlip]);
+
+  const handlePrevBook = useCallback(() => {
+    playPageFlip();
+    setBookQuoteIndex((prev) =>
+      prev === null ? 0 : (prev - 1 + BOOK_QUOTES.length) % BOOK_QUOTES.length,
+    );
+  }, [playPageFlip]);
+
+  const handleCloseBook = useCallback(() => {
+    setBookQuoteIndex(null);
+  }, []);
 
   const triggerBanner = useCallback(() => {
     setShowSeasonBanner(false);
@@ -185,7 +215,23 @@ function App() {
         onToggleGazeboView={toggleGazeboView}
         onCycleKiteStyle={cycleKiteStyle}
         onOpenFishLog={openFishLog}
+        onPhoneDial={handleDialPhone}
+        onPhoneBook={handleOpenBook}
       />
+
+      {snapshot.playerAction === 'phone_booth' && (
+        <PhoneBoothView
+          timeOfDay={snapshot.timeOfDay}
+          phoneMessageIndex={phoneMessageIndex}
+          bookQuoteIndex={bookQuoteIndex}
+          onDial={handleDialPhone}
+          onRotaryTick={playRotaryTicks}
+          onRing={playPhoneRing}
+          onOpenBook={handleOpenBook}
+          onPrevBook={handlePrevBook}
+          onCloseBook={handleCloseBook}
+        />
+      )}
 
       <SeasonActivityModal
         mode={

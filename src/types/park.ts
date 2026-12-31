@@ -10,7 +10,8 @@ export type PlayerAction =
   | 'petting_cat'
   | 'sheltering'
   | 'fishing'
-  | 'flying_kite';
+  | 'flying_kite'
+  | 'phone_booth';
 
 export type SpotType = 'bench' | 'picnic' | 'activity';
 
@@ -22,6 +23,7 @@ export type ActivityKind =
   | 'fishing'
   | 'kite'
   | 'bakery'
+  | 'phone_booth'
   | 'cocoa_cart'
   | 'snowman';
 
@@ -44,6 +46,7 @@ export type MemoryId =
   | 'summer-gazebo'
   | 'autumn-bakery'
   | 'autumn-kite'
+  | 'autumn-phone'
   | 'winter-snowman'
   | 'winter-cocoa';
 

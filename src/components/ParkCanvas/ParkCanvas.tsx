@@ -615,12 +615,20 @@ export function ParkCanvas({
           onSkatePass={onSkatePass}
         />
 
-        {/* 7. Sparkling river */}
-        <div className={styles.river} aria-hidden="true">
+        {/* 7. Sparkling river (turns into crystalline frozen lake with ice cracks in Winter!) */}
+        <div className={`${styles.river} ${season === 'winter' ? styles.frozenRiver : ''}`} aria-hidden="true">
           <div className={`${styles.sunsetRiverTint} ${isSunset ? styles.overlayVisible : ''}`} />
           <div className={`${styles.nightRiverTint} ${isNight ? styles.overlayVisible : ''}`} />
           <div className={styles.riverReflection} style={{ left: '68%', width: '160px' }} />
           <div className={`${styles.moonRiverReflection} ${isNight ? styles.overlayVisible : ''}`} />
+          {season === 'winter' && (
+            <svg className={styles.iceCracksOverlay} viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path d="M120 18 L184 52 L162 88 M184 52 L248 64" fill="none" stroke="rgba(255,255,255,0.72)" strokeWidth="1.4" />
+              <path d="M520 26 L568 62 L630 48 M568 62 L542 104" fill="none" stroke="rgba(255,255,255,0.68)" strokeWidth="1.2" />
+              <path d="M890 22 L942 58 L1018 46 M942 58 L980 96" fill="none" stroke="rgba(255,255,255,0.74)" strokeWidth="1.4" />
+              <path d="M0 44 H1200 M0 82 H1200" stroke="rgba(255,255,255,0.34)" strokeWidth="1" />
+            </svg>
+          )}
           {SHIMMERS.map((shimmer, idx) => (
             <span
               key={idx}
@@ -1187,9 +1195,33 @@ export function ParkCanvas({
 
             <div className={styles.fishingShoreEdge} />
 
-            {/* Close-up rear view of both anglers, fish shadows, swaying reeds & bite splash */}
+            {/* Close-up rear view of anglers crew (friend + player + 2 extra weekend anglers along shore!), fish shadows & swaying reeds */}
             <div className={styles.fishingDuoWrap}>
-              <svg width="560" height="330" viewBox="0 0 560 330" aria-label="Ngồi câu cá cạnh nhau ngắm sông">
+              <svg width="620" height="330" viewBox="-30 0 620 330" aria-label="Ngồi câu cá cùng bạn bè bên bờ sông">
+                {/* Distant extra angler LEFT: young person wearing baseball cap */}
+                <g transform="translate(-14, 178) scale(0.76)" opacity="0.9">
+                  <path d="M62 24 Q74 -44 86 -72" fill="none" stroke="#855a34" strokeWidth="3.2" strokeLinecap="round" />
+                  <line x1="86" y1="-72" x2="86" y2={-8 + Math.sin(time * 2.2 + 0.8) * 2.8} stroke="rgba(255,255,255,0.68)" strokeWidth="1.2" />
+                  <circle cx="86" cy={-8 + Math.sin(time * 2.2 + 0.8) * 2.8} r="4.2" fill="#eb5d52" />
+                  <rect x="20" y="96" width="44" height="10" rx="3" fill="#466b96" />
+                  <path d="M18 48 Q42 38 66 48 L68 100 L16 100 Z" fill="#d9e8f5" stroke="#99b8d4" strokeWidth="2" />
+                  <circle cx="42" cy="28" r="17" fill="#dfb293" />
+                  <path d="M25 26 Q42 8 59 26 Z" fill="#3a6696" />
+                  <rect x="25" y="24" width="38" height="5" rx="2.5" fill="#2d5278" />
+                </g>
+
+                {/* Distant extra angler RIGHT: uncle on folding stool beside tackle box */}
+                <g transform="translate(468, 180) scale(0.76)" opacity="0.9">
+                  <path d="M22 24 Q10 -44 -2 -74" fill="none" stroke="#855a34" strokeWidth="3.2" strokeLinecap="round" />
+                  <line x1="-2" y1="-74" x2="-2" y2={-12 + Math.sin(time * 2.0 + 2.1) * 2.6} stroke="rgba(255,255,255,0.68)" strokeWidth="1.2" />
+                  <circle cx="-2" cy={-12 + Math.sin(time * 2.0 + 2.1) * 2.6} r="4.2" fill="#eb5d52" />
+                  <rect x="74" y="84" width="32" height="22" rx="4" fill="#c96b4b" stroke="#8c422c" strokeWidth="2" />
+                  <rect x="18" y="96" width="46" height="10" rx="3" fill="#6b8064" />
+                  <path d="M14 48 Q40 36 68 48 L70 102 L12 102 Z" fill="#f5ebd6" stroke="#c8bda5" strokeWidth="2" />
+                  <circle cx="41" cy="26" r="18" fill="#d9ad8c" />
+                  <ellipse cx="41" cy="18" rx="28" ry="6.5" fill="#7a6856" />
+                </g>
+
                 {/* School of gentle fish shadows gliding beneath translucent water */}
                 <g opacity="0.28" fill="#17384d">
                   <g className={styles.fishingFishShadow} style={{ transformOrigin: 'center', animationDelay: '0s' }}>
@@ -1447,6 +1479,7 @@ export function ParkCanvas({
           (playerAction !== 'sheltering' &&
             playerAction !== 'fishing' &&
             playerAction !== 'flying_kite' &&
+            playerAction !== 'phone_booth' &&
             nearbySpot !== null)) && (
           <button
             type="button"

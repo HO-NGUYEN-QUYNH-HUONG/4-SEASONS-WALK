@@ -133,7 +133,8 @@ function isRestingAction(action: PlayerAction): boolean {
     action === 'picnic' ||
     action === 'sheltering' ||
     action === 'fishing' ||
-    action === 'flying_kite'
+    action === 'flying_kite' ||
+    action === 'phone_booth'
   );
 }
 
@@ -491,6 +492,18 @@ export function useParkLoop(options: UseParkLoopOptions = {}) {
           s.activeModal = 'bakery';
           markVisited(target.id);
           callbacksRef.current.onInteract?.('idle');
+          return;
+        }
+
+        if (target.activityKind === 'phone_booth') {
+          s.worldX = normalizeWorldX(target.worldX);
+          s.facing = 'right';
+          s.playerAction = 'phone_booth';
+          s.activeSpotId = target.id;
+          s.activeSpotType = 'activity';
+          markVisited(target.id);
+          unlockMemory('autumn-phone');
+          callbacksRef.current.onInteract?.('phone_booth');
           return;
         }
 

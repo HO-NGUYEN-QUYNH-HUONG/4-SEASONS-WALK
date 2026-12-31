@@ -72,6 +72,15 @@ function MemoryIllustration({ id }: { id: MemoryId }) {
           <path d="M46 36 Q38 46 46 54" fill="none" stroke="#ffd280" strokeWidth="2" />
         </svg>
       );
+    case 'autumn-phone':
+      return (
+        <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
+          <rect x="16" y="10" width="26" height="44" rx="2" fill="rgba(255,226,142,0.55)" stroke="#8f2f2d" strokeWidth="3.2" />
+          <path d="M14 10 Q29 2 44 10 Z" fill="#8f2f2d" />
+          <line x1="29" y1="10" x2="29" y2="54" stroke="#8f2f2d" strokeWidth="1.6" />
+          <line x1="16" y1="28" x2="42" y2="28" stroke="#8f2f2d" strokeWidth="1.6" />
+        </svg>
+      );
     case 'winter-snowman':
       return (
         <svg width="64" height="58" viewBox="0 0 64 58" aria-hidden="true">

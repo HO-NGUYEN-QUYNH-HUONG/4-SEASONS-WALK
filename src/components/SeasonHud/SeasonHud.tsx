@@ -209,7 +209,7 @@ export function SeasonHud({
               <line x1="5.5" y1="2" x2="5.5" y2="14" stroke="currentColor" strokeWidth="1.4" />
               <circle cx="9.6" cy="7.5" r="1.8" fill="currentColor" opacity="0.8" />
             </svg>
-            <span>{memoryCount}/9</span>
+            <span>{memoryCount}/10</span>
           </button>
         </div>
       </div>

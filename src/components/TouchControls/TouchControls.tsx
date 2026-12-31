@@ -17,6 +17,8 @@ interface TouchControlsProps {
   onToggleGazeboView: () => void;
   onCycleKiteStyle: () => void;
   onOpenFishLog: () => void;
+  onPhoneDial: () => void;
+  onPhoneBook: () => void;
 }
 
 export function TouchControls({
@@ -33,6 +35,8 @@ export function TouchControls({
   onToggleGazeboView,
   onCycleKiteStyle,
   onOpenFishLog,
+  onPhoneDial,
+  onPhoneBook,
 }: TouchControlsProps) {
   const cfg = SEASONS[season];
   const isNight = timeOfDay === 'night';
@@ -41,7 +45,8 @@ export function TouchControls({
     playerAction === 'picnic' ||
     playerAction === 'sheltering' ||
     playerAction === 'fishing' ||
-    playerAction === 'flying_kite';
+    playerAction === 'flying_kite' ||
+    playerAction === 'phone_booth';
   const canInteract = isResting || nearbySpot !== null;
 
   const style: CSSProperties = {
@@ -55,21 +60,23 @@ export function TouchControls({
   const interactLabel =
     playerAction === 'fishing' && fishingBite
       ? 'Giật cần! (E)'
-      : playerAction === 'flying_kite'
-        ? 'Thu diều'
-        : playerAction === 'sheltering'
-          ? 'Rời chòi'
-          : playerAction === 'fishing'
-            ? 'Rời chỗ câu'
-            : isResting
-              ? 'Đứng dậy'
-              : nearbySpot?.type === 'bench'
-                ? 'Ngồi nghỉ (E)'
-                : nearbySpot?.type === 'picnic'
-                  ? 'Picnic (E)'
-                  : nearbySpot?.type === 'activity'
-                    ? `${nearbySpot.label} (E)`
-                    : cfg.shortName;
+      : playerAction === 'phone_booth'
+        ? 'Rời bốt'
+        : playerAction === 'flying_kite'
+          ? 'Thu diều'
+          : playerAction === 'sheltering'
+            ? 'Rời chòi'
+            : playerAction === 'fishing'
+              ? 'Rời chỗ câu'
+              : isResting
+                ? 'Đứng dậy'
+                : nearbySpot?.type === 'bench'
+                  ? 'Ngồi nghỉ (E)'
+                  : nearbySpot?.type === 'picnic'
+                    ? 'Picnic (E)'
+                    : nearbySpot?.type === 'activity'
+                      ? `${nearbySpot.label} (E)`
+                      : cfg.shortName;
 
   const stopMove = () => onMoveChange(0);
 
@@ -79,8 +86,20 @@ export function TouchControls({
         className={`${styles.controlsBar} ${isHidden ? styles.controlsHidden : ''}`}
         style={style}
       >
-        {/* Contextual Gazebo controls for touch devices */}
-        {playerAction === 'sheltering' ? (
+        {/* Contextual Phone Booth controls for Mobile / iPad */}
+        {playerAction === 'phone_booth' ? (
+          <>
+            <button type="button" className={styles.contextBtn} onClick={onPhoneDial}>
+              Quay số
+            </button>
+            <button type="button" className={styles.contextBtn} onClick={onPhoneBook}>
+              Đọc sách
+            </button>
+            <button type="button" className={`${styles.interactButton} ${styles.interactReady}`} onClick={onInteract}>
+              <span>{interactLabel}</span>
+            </button>
+          </>
+        ) : playerAction === 'sheltering' ? (
           <>
             <button type="button" className={styles.contextBtn} onClick={onSipTea}>
               Uống trà
