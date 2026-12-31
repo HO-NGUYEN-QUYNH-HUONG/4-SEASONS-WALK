@@ -1,0 +1,211 @@
+.characterAnchor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.characterRig {
+  position: relative;
+  transform-origin: center bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.groundShadow {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(40, 28, 22, 0.28) 0%, transparent 72%);
+  transition: width 0.35s ease, opacity 0.35s ease;
+}
+
+.shadowPicnic {
+  width: 140px;
+  opacity: 0.45;
+}
+
+.shadowBench {
+  width: 58px;
+  opacity: 0.25;
+}
+
+.shadowSunset {
+  width: 118px;
+  transform: translateX(-68%) skewX(-24deg);
+  opacity: 0.38;
+}
+
+.thoughtBubble {
+  position: absolute;
+  bottom: calc(100% + 96px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  max-width: 260px;
+  padding: 9px 15px;
+  border-radius: 18px;
+  background: rgba(255, 252, 248, 0.92);
+  border: 1px solid rgba(110, 88, 78, 0.16);
+  color: #3d3130;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(24, 18, 22, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 52;
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thoughtBubble::before,
+.thoughtBubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  background: rgba(255, 252, 248, 0.86);
+  border: 1px solid rgba(110, 88, 78, 0.14);
+}
+
+.thoughtBubble::before {
+  bottom: -6px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%);
+}
+
+.thoughtBubble::after {
+  bottom: -13px;
+  width: 4.5px;
+  height: 4.5px;
+  transform: translateX(-110%);
+}
+
+.thoughtVisible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.thoughtBubbleNight {
+  background: rgba(24, 34, 58, 0.84);
+  border-color: rgba(210, 226, 255, 0.24);
+  color: #eef4ff;
+}
+
+.thoughtBubbleNight::before,
+.thoughtBubbleNight::after {
+  background: rgba(24, 34, 58, 0.84);
+  border-color: rgba(210, 226, 255, 0.22);
+}
+
+.thoughtPicnicOffset {
+  bottom: calc(100% + 70px);
+}
+
+.dogCompanion {
+  position: absolute;
+  bottom: 2px;
+  left: -62px;
+  transform-origin: center bottom;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.dogFlipped {
+  left: auto;
+  right: -62px;
+  transform: scaleX(-1);
+}
+
+.petHeart {
+  animation: floatHeart 1.8s ease-in-out infinite;
+}
+
+.breathPuff {
+  animation: breathFade 2.8s ease-out infinite;
+}
+
+.breathPuffDelay {
+  animation: breathFade 2.8s ease-out 0.9s infinite;
+}
+
+.steamCurl {
+  animation: steamRise 2.4s ease-in-out infinite;
+}
+
+.steamCurlDelay {
+  animation: steamRise 2.4s ease-in-out 0.8s infinite;
+}
+
+.picnicProps {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  animation: blanketUnfold 0.48s cubic-bezier(0.2, 0.95, 0.3, 1.05);
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(2px) scale(0.75);
+  }
+  28% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.1);
+  }
+}
+
+@keyframes breathFade {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  22% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, -14px) scale(1.65);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes blanketUnfold {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.35) scaleY(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1) scaleY(1);
+  }
+}

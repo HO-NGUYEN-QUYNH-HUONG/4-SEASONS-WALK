@@ -1,0 +1,62 @@
+.passersRoot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.skyBirds {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.bird {
+  position: absolute;
+  opacity: 0.72;
+  transition: opacity 1s ease;
+}
+
+.birdHidden {
+  opacity: 0;
+}
+
+.wingLeft,
+.wingRight {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.farPathLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 43%;
+  height: 70px;
+  z-index: 6;
+}
+
+.riverLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 31%;
+  height: 115px;
+  z-index: 7;
+}
+
+.walker,
+.cyclist,
+.boat {
+  position: absolute;
+  bottom: 0;
+  will-change: transform;
+}
+
+.boat {
+  bottom: 30%;
+}
+
+.rippleLine {
+  opacity: 0.65;
+}

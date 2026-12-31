@@ -1,0 +1,1512 @@
+.viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--sky-top);
+}
+
+.cameraRig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 44% 66%;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cameraPicnicZoom {
+  transform: scale(1.12) translateY(2%);
+}
+
+.cameraBenchZoom {
+  transform: scale(1.045);
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 56%,
+    var(--sky-bottom) 100%
+  );
+  transition: background 1.2s ease;
+  z-index: 1;
+}
+
+.sunsetSkyOverlay {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background: linear-gradient(
+    180deg,
+    #4c5182 0%,
+    #b6687f 38%,
+    #ef9c6b 72%,
+    #fbd292 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+  z-index: 1;
+}
+
+.nightSkyOverlay {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background: linear-gradient(
+    180deg,
+    #0e1730 0%,
+    #192848 52%,
+    #283d63 86%,
+    #354d73 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.6s ease;
+  z-index: 1;
+}
+
+.rainSkyOverlay {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background: linear-gradient(
+    180deg,
+    #5f7082 0%,
+    #8294a6 58%,
+    #b6c4d1 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.6s ease;
+  z-index: 2;
+}
+
+.rainWash {
+  position: absolute;
+  inset: 0;
+  background: rgba(98, 122, 148, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+  z-index: 15;
+}
+
+.characterFishingStage {
+  bottom: 18%;
+}
+
+.characterShelterStage {
+  bottom: 15.6%;
+  z-index: 13;
+}
+
+.shelterRoofOverlay {
+  position: fixed;
+  bottom: 13.8%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 19;
+}
+
+/* Cozy close-up riverside Fishing View (seen from behind both characters facing the river) */
+.fishingViewOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: zoomFadeIn 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cozy close-up "Trú Mưa Trong Chòi Gỗ" interior view looking out at the rainy park */
+.shelterViewOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: zoomFadeIn 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shelterOutsideSky {
+  position: relative;
+  height: 48%;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 60%, var(--sky-bottom) 100%);
+  transition: background 1.2s ease;
+  overflow: hidden;
+}
+
+.shelterOutsideLake {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(180deg, var(--river-top) 0%, var(--river-bottom) 100%);
+  transition: background 1.2s ease;
+  overflow: hidden;
+}
+
+.shelterOutsideGround {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background: linear-gradient(180deg, #627a66 0%, #4d5f54 100%);
+  border-top: 7px solid #a9b2ba;
+}
+
+.shelterPuddle {
+  position: absolute;
+  bottom: 10%;
+  width: 112px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(190, 214, 234, 0.56) 0%, rgba(130, 160, 186, 0.2) 72%, transparent 100%);
+}
+
+.shelterPuddleRing {
+  position: absolute;
+  inset: 2px 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(235, 246, 255, 0.72);
+  animation: puddleRipple 2s ease-out infinite;
+}
+
+.shelterPuddleRingDelay {
+  position: absolute;
+  inset: 2px 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(235, 246, 255, 0.65);
+  animation: puddleRipple 2s ease-out 0.9s infinite;
+}
+
+.shelterRainStreak {
+  position: absolute;
+  width: 1.5px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(225, 240, 255, 0), rgba(225, 240, 255, 0.65));
+  transform: rotate(12deg);
+  animation: shelterRainFall 0.9s linear infinite;
+}
+
+.shelterRoofFrame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.shelterRaftersTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15%;
+  background: linear-gradient(180deg, #3c2818 0%, #5c3d24 68%, #734e30 100%);
+  border-bottom: 10px solid #472f1c;
+  box-shadow: 0 14px 36px rgba(18, 12, 8, 0.42);
+}
+
+.shelterPillarLeft,
+.shelterPillarRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(28px, 6vw, 72px);
+  background: linear-gradient(90deg, #4b311d 0%, #7c5434 55%, #4a301c 100%);
+  box-shadow: 0 0 28px rgba(18, 12, 8, 0.42);
+}
+
+.shelterPillarLeft {
+  left: 0;
+}
+
+.shelterPillarRight {
+  right: 0;
+}
+
+.eavesDrip {
+  position: absolute;
+  top: 15%;
+  width: 3px;
+  height: 12px;
+  border-radius: 50% 50% 60% 60%;
+  background: linear-gradient(180deg, rgba(225, 240, 255, 0.2), rgba(235, 248, 255, 0.9));
+  animation: eavesDripFall 1.7s ease-in infinite;
+}
+
+.shelterLanternWrap {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shelterLanternGlow {
+  position: absolute;
+  top: 18px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  transform: translateY(-28%);
+  background: radial-gradient(circle, rgba(255, 218, 130, 0.45) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.shelterInteriorBench {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(92vw, 680px);
+  z-index: 31;
+  pointer-events: none;
+}
+
+.fishingFishShadow {
+  animation: fishSwim 14s linear infinite;
+}
+
+.fishingFishShadowSlow {
+  animation: fishSwimReverse 18s linear infinite;
+}
+
+.fishingReed {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: reedSway 3.6s ease-in-out infinite;
+}
+
+.fishingBiteRing {
+  animation: biteSplash 0.65s ease-out infinite;
+}
+
+.fishingCatchCard {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 54;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-radius: 22px;
+  background: rgba(255, 252, 246, 0.94);
+  border: 1px solid rgba(110, 88, 78, 0.22);
+  color: #3a2d28;
+  box-shadow: 0 18px 46px rgba(18, 14, 18, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  animation: bubblePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fishingCatchTitle {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.fishingCatchDesc {
+  font-size: 0.78rem;
+  color: #6b564b;
+  text-align: center;
+}
+
+.catchBadge {
+  position: fixed;
+  top: 86px;
+  left: 22px;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.9);
+  border: 1px solid rgba(110, 88, 78, 0.24);
+  color: #3a2d28;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(24, 18, 22, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.catchBadge:hover {
+  transform: translateY(-1px);
+  background: #fffdf8;
+}
+
+.gazeboControls {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gazeboPillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(145, 118, 92, 0.3);
+  background: rgba(255, 252, 246, 0.88);
+  color: #3f2f24;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(24, 18, 22, 0.14);
+  transition: transform 0.18s ease, background 0.2s ease;
+}
+
+.gazeboPillBtn:hover {
+  transform: translateY(-1px);
+  background: #fffdf9;
+}
+
+.cinematicZoom {
+  transform: scale(1.14);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinematicDof {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 29;
+  backdrop-filter: blur(2.2px);
+  -webkit-backdrop-filter: blur(2.2px);
+  mask-image: radial-gradient(ellipse 68% 60% at 50% 48%, transparent 56%, black 100%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 48%, transparent 56%, black 100%);
+}
+
+.cinematicChime {
+  position: absolute;
+  top: 6%;
+  right: clamp(28px, 9%, 110px);
+  transform-origin: top center;
+  transform: scale(1.25);
+  animation: chimeSway 3.6s ease-in-out infinite;
+  z-index: 33;
+  pointer-events: none;
+}
+
+.cinematicFrame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 31;
+}
+
+.cinematicBeamTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(28px, 7vh, 58px);
+  background: linear-gradient(180deg, #3c2818 0%, #684528 85%, #4b311d 100%);
+  box-shadow: 0 10px 26px rgba(18, 12, 8, 0.35);
+}
+
+.cinematicPillarL,
+.cinematicPillarR {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(18px, 4vw, 48px);
+  background: linear-gradient(90deg, #4b311d 0%, #7d5434 56%, #462d1b 100%);
+  box-shadow: 0 0 24px rgba(18, 12, 8, 0.32);
+}
+
+.cinematicPillarL {
+  left: 0;
+}
+
+.cinematicPillarR {
+  right: 0;
+}
+
+.cinematicRailing {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(82px, 14vh, 118px);
+  background: linear-gradient(180deg, #9c6e46 0%, #7c5332 45%, #5c3b20 100%);
+  border-top: 12px solid #ba895c;
+  box-shadow: 0 -10px 28px rgba(20, 14, 10, 0.28);
+  z-index: 32;
+}
+
+.cinematicTeaFg {
+  position: absolute;
+  left: clamp(34px, 13vw, 180px);
+  bottom: clamp(84px, 14.5vh, 120px);
+  z-index: 35;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  pointer-events: auto;
+  filter: drop-shadow(0 8px 14px rgba(18, 12, 8, 0.24));
+}
+
+.cinematicPlantFg {
+  position: absolute;
+  right: clamp(34px, 13vw, 180px);
+  bottom: clamp(84px, 14.5vh, 120px);
+  z-index: 35;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(18, 12, 8, 0.2));
+}
+
+.kiteNode {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: left, top, transform;
+}
+
+.kiteDistantNode {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: left, top, transform;
+}
+
+.kiteStringSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.kiteCloudsSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.kiteSkyView {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  overflow: hidden;
+  animation: zoomFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(180deg, #5e78a8 0%, #c89678 46%, #f5cfa0 82%, #fce2b6 100%);
+}
+
+@media (max-width: 768px) {
+  .gazeboControls,
+  .kiteControlsBar {
+    display: none;
+  }
+
+  .catchBadge {
+    top: 126px;
+    left: 12px;
+    font-size: 0.7rem;
+    padding: 5px 11px;
+  }
+}
+
+.kiteSkyHorizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 18%;
+  pointer-events: none;
+  z-index: 29;
+}
+
+.kiteControlsBar {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.teaTrayButton {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-272px);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 34;
+  transition: transform 0.2s ease;
+}
+
+.teaTrayButton:hover {
+  transform: translateX(-272px) translateY(-3px);
+}
+
+.duckFamily {
+  position: absolute;
+  top: 26%;
+  animation: duckSwim 22s linear infinite;
+  pointer-events: none;
+}
+
+.chimeWrap {
+  position: absolute;
+  top: 14%;
+  right: 16%;
+  transform-origin: top center;
+  animation: chimeSway 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.teaHint {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.86);
+  color: #463226;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.teaThoughtBubble {
+  position: absolute;
+  left: 50%;
+  bottom: 245px;
+  transform: translateX(-92%);
+  padding: 9px 15px;
+  border-radius: 18px;
+  background: rgba(255, 252, 246, 0.94);
+  border: 1px solid rgba(110, 88, 78, 0.2);
+  color: #3d3130;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(24, 18, 22, 0.16);
+  z-index: 36;
+  animation: bubblePop 0.35s ease;
+}
+
+.kiteLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.kiteHintPill {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 36;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.84);
+  border: 1px solid rgba(110, 88, 78, 0.2);
+  color: #3a2d28;
+  font-size: 0.74rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@keyframes duckSwim {
+  0% {
+    transform: translateX(-140px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 140px));
+  }
+}
+
+@keyframes chimeSway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.bitePromptActive {
+  background: #e85d4a !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  animation: biteShake 0.45s ease-in-out infinite !important;
+}
+
+@keyframes zoomFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes puddleRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes shelterRainFall {
+  0% {
+    transform: translate(0, -40px) rotate(12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-110px, 540px) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes eavesDripFall {
+  0% {
+    transform: translateY(0) scaleY(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(62vh) scaleY(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes fishSwim {
+  0% {
+    transform: translateX(-80px);
+  }
+  100% {
+    transform: translateX(620px);
+  }
+}
+
+@keyframes fishSwimReverse {
+  0% {
+    transform: translateX(620px) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-80px) scaleX(-1);
+  }
+}
+
+@keyframes reedSway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes biteSplash {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes biteShake {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1.04);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+.fishingSky {
+  position: relative;
+  height: 44%;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, var(--sky-bottom) 100%);
+  overflow: hidden;
+}
+
+.fishingSun {
+  position: absolute;
+  right: 24%;
+  top: 42%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #fff6d2;
+  box-shadow: 0 0 60px rgba(255, 232, 160, 0.85);
+}
+
+.fishingMoon {
+  position: absolute;
+  right: 24%;
+  top: 26%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffef4 0%, #e4eeff 70%, #c9daf6 100%);
+  box-shadow: 0 0 42px rgba(226, 238, 255, 0.78);
+}
+
+.fishingFarShore {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 62px;
+  display: block;
+}
+
+.fishingWater {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(180deg, var(--river-top) 0%, var(--river-bottom) 100%);
+  overflow: hidden;
+}
+
+.fishingShimmer {
+  position: absolute;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 252, 235, 0.65);
+  animation: shimmerPulse 3.2s ease-in-out infinite;
+}
+
+.fishingShoreEdge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, #6bb056 0%, #4d8c3e 100%);
+  border-top: 8px solid #d9d0c2;
+  box-shadow: inset 0 12px 24px rgba(32, 58, 28, 0.25);
+}
+
+.fishingDuoWrap {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fishingBubble {
+  position: absolute;
+  padding: 9px 15px;
+  border-radius: 18px;
+  background: rgba(255, 252, 246, 0.92);
+  border: 1px solid rgba(110, 88, 78, 0.2);
+  color: #3a2d28;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 10px 24px rgba(24, 18, 22, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  max-width: 260px;
+  text-align: center;
+  animation: bubblePop 0.4s ease;
+  z-index: 32;
+}
+
+.fishingBubbleFriend {
+  left: 16%;
+  bottom: 52%;
+}
+
+.fishingBubblePlayer {
+  right: 16%;
+  bottom: 56%;
+}
+
+.fishingBubbleNight {
+  background: rgba(22, 34, 58, 0.88);
+  border-color: rgba(200, 220, 255, 0.26);
+  color: #eef4ff;
+}
+
+@keyframes fadeInView {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bubblePop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.overlayVisible {
+  opacity: 1;
+}
+
+.starsLayer {
+  position: absolute;
+  inset: 0 0 54% 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  z-index: 2;
+}
+
+.starDot {
+  position: absolute;
+  border-radius: 50%;
+  background: #fffbe8;
+  box-shadow: 0 0 6px rgba(255, 248, 210, 0.8);
+  animation: starTwinkle 3.2s ease-in-out infinite;
+}
+
+.moonHalo {
+  position: absolute;
+  right: 21%;
+  top: 19%;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  transform: translate(50%, -50%) scale(0.82);
+  background: radial-gradient(circle, rgba(226, 238, 255, 0.52) 0%, rgba(180, 210, 255, 0.14) 48%, transparent 74%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  z-index: 2;
+}
+
+.moonVisible {
+  opacity: 1;
+  transform: translate(50%, -50%) scale(1);
+}
+
+.moonDisc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 38% 36%, #fffef4 0%, #e4eeff 68%, #c9daf6 100%);
+  box-shadow: 0 0 32px rgba(225, 238, 255, 0.72);
+}
+
+.sunHalo {
+  position: absolute;
+  right: 19%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  background: radial-gradient(circle, var(--sun-glow) 0%, transparent 72%);
+  transition: top 1.4s ease, background 1.2s ease, opacity 1.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sunHidden {
+  opacity: 0;
+}
+
+.sunSunset {
+  top: 41% !important;
+  background: radial-gradient(circle, rgba(255, 168, 92, 0.88) 0%, rgba(244, 118, 96, 0.25) 48%, transparent 72%);
+}
+
+.sunDisc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--sun-color);
+  box-shadow: 0 0 40px var(--sun-glow);
+  transition: background 1.2s ease, box-shadow 1.2s ease;
+}
+
+.cloudsLayer {
+  position: absolute;
+  inset: 0 0 52% 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  fill: var(--cloud-color);
+  opacity: var(--cloud-opacity);
+  transition: fill 1.2s ease, opacity 1.2s ease;
+  will-change: transform;
+}
+
+.farHillsLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 43%;
+  height: 240px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hillRepeat {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: max-content;
+  min-width: 240vw;
+  height: 100%;
+  display: flex;
+  will-change: transform;
+}
+
+.hillSvg {
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.farHillPath {
+  fill: var(--far-hill);
+  transition: fill 1.2s ease;
+}
+
+.midHillPath {
+  fill: var(--mid-hill);
+  transition: fill 1.2s ease;
+}
+
+.bridgeWrap {
+  position: absolute;
+  bottom: 43.2%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  will-change: left;
+}
+
+.farTreesLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 43%;
+  height: 135px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.farTreeFillA {
+  fill: var(--far-tree-primary);
+  transition: fill 1.2s ease;
+}
+
+.farTreeFillB {
+  fill: var(--far-tree-secondary);
+  transition: fill 1.2s ease;
+}
+
+.farBankStrip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 41.5%;
+  height: 2.8%;
+  background: var(--far-bank);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+  transition: background 1.2s ease;
+  z-index: 6;
+}
+
+.river {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28.5%;
+  height: 14.5%;
+  background: linear-gradient(180deg, var(--river-top) 0%, var(--river-bottom) 100%);
+  transition: background 1.2s ease;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.riverShimmer {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--river-shimmer);
+  animation: shimmerPulse 3.4s ease-in-out infinite;
+  transition: background 1.2s ease;
+}
+
+.riverReflection {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--river-reflection);
+  filter: blur(10px);
+  pointer-events: none;
+  transition: background 1.2s ease;
+}
+
+.riverWall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 27.6%;
+  height: 2.6%;
+  background: var(--wall-color);
+  border-top: 4px solid var(--wall-top);
+  box-shadow: 0 3px 10px rgba(24, 20, 18, 0.16);
+  transition: background 1.2s ease, border-color 1.2s ease;
+  z-index: 8;
+}
+
+.railingRepeat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 29.8%;
+  height: 28px;
+  z-index: 8;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 96px 28px;
+  opacity: 0.82;
+}
+
+.lawn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 17.5%;
+  height: 11.4%;
+  background: linear-gradient(180deg, var(--lawn-top) 0%, var(--lawn-bottom) 100%);
+  transition: background 1.2s ease;
+  z-index: 9;
+}
+
+.lawnPropsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.worldTree {
+  position: absolute;
+  bottom: 20.5%;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  pointer-events: none;
+  will-change: left;
+}
+
+.worldLamp {
+  position: absolute;
+  bottom: 18.2%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  will-change: left;
+}
+
+.lampHalo {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  transform: translate(-50%, -42%);
+  background: radial-gradient(circle, rgba(255, 222, 136, 0.92) 0%, rgba(255, 192, 92, 0.36) 38%, transparent 70%);
+  opacity: var(--lamp-glow-opacity);
+  transition: opacity 1.2s ease, background 1.2s ease;
+  pointer-events: none;
+}
+
+.lampGroundPool {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  width: 170px;
+  height: 36px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(255, 218, 128, 0.38) 0%, transparent 72%);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.lampPoolVisible {
+  opacity: 1;
+}
+
+.moonRiverReflection {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 17%;
+  width: 120px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(235, 244, 255, 0.42) 0%, rgba(210, 228, 255, 0.14) 68%, transparent 100%);
+  filter: blur(8px);
+}
+
+.sunsetRiverTint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(168, 92, 118, 0.42) 0%, rgba(244, 152, 86, 0.46) 100%);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+}
+
+.nightRiverTint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 30, 56, 0.62) 0%, rgba(34, 54, 88, 0.56) 100%);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+}
+
+.sunsetTreeLongShadow {
+  filter: drop-shadow(-28px 6px 4px rgba(68, 32, 24, 0.2));
+}
+
+.nightWash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, rgba(24, 40, 74, 0.24) 0%, rgba(10, 18, 40, 0.44) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+  z-index: 15;
+}
+
+.sunsetWash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(242, 130, 82, 0.14) 0%, rgba(196, 98, 72, 0.12) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+  z-index: 15;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.promenade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18.5%;
+  z-index: 11;
+  background-color: var(--path-base);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 62px,
+      rgba(65, 48, 38, 0.08) 62px 64px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 22px,
+      rgba(65, 48, 38, 0.08) 22px 24px
+    ),
+    linear-gradient(
+      180deg,
+      var(--path-brick-b) 0%,
+      var(--path-brick-a) 55%,
+      var(--path-base) 100%
+    );
+  background-size: 64px 48px, 100% 24px, 100% 100%;
+  border-top: 6px solid var(--path-curb);
+  box-shadow: inset 0 12px 24px var(--path-shadow);
+  transition: background-color 1.2s ease, border-color 1.2s ease;
+}
+
+.scatterItem {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: background 1.2s ease;
+}
+
+.characterStage {
+  position: absolute;
+  left: 44%;
+  bottom: 10.5%;
+  transform: translateX(-50%);
+  z-index: 14;
+  transition: bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s ease;
+  pointer-events: none;
+}
+
+.characterPicnicStage {
+  bottom: 20%;
+}
+
+.characterBenchStage {
+  bottom: 12.8%;
+}
+
+.foregroundLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 76px;
+  z-index: 16;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fgTuft {
+  position: absolute;
+  bottom: -8px;
+  transform: translateX(-50%);
+  filter: blur(1.4px);
+  opacity: 0.72;
+}
+
+.ambientWash {
+  position: absolute;
+  inset: 0;
+  background: var(--ambient-tint);
+  pointer-events: none;
+  z-index: 19;
+  transition: background 1.2s ease;
+}
+
+.seasonBanner {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: rgba(255, 252, 248, 0.66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #362c2b;
+  box-shadow: 0 8px 24px rgba(24, 18, 22, 0.1);
+  pointer-events: none;
+  opacity: 0;
+  animation: seasonToast 3.2s ease forwards;
+}
+
+.seasonBannerTitle {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.seasonBannerSub {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.floatingPrompt {
+  position: fixed;
+  left: 44%;
+  bottom: calc(10.5% + 178px);
+  transform: translateX(-50%);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--prompt-border, rgba(120, 90, 80, 0.24));
+  background: var(--prompt-surface, rgba(255, 251, 246, 0.86));
+  color: var(--prompt-text, #3a2d2b);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(24, 18, 22, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  white-space: nowrap;
+  pointer-events: auto;
+  animation: promptPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.floatingPrompt:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.floatingPromptPicnic {
+  bottom: calc(20% + 148px);
+}
+
+.floatingPromptBench {
+  bottom: calc(12.8% + 162px);
+}
+
+.floatingKey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--prompt-accent, #d66b8c);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.lapBanner {
+  position: fixed;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid rgba(214, 148, 86, 0.42);
+  color: #463222;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(24, 18, 22, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  animation: seasonToast 4.2s ease forwards;
+}
+
+@keyframes promptPop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmerPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes seasonToast {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+  15%,
+  78% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px);
+  }
+}

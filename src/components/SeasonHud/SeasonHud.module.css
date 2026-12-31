@@ -1,0 +1,283 @@
+.hudContainer {
+  position: fixed;
+  top: 16px;
+  left: 18px;
+  transform: translateY(0);
+  z-index: 40;
+  width: min(calc(100vw - 260px), 890px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.hudHidden {
+  transform: translateY(-140%);
+  opacity: 0.92;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-text);
+  box-shadow: 0 10px 30px rgba(24, 18, 22, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: auto;
+  transition: background 1s ease, border-color 1s ease, color 1s ease;
+}
+
+.brandGroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 4px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: 0.68rem;
+  color: var(--hud-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seasonPicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.seasonButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--hud-text);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+
+.seasonButton:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.seasonButtonActive {
+  background: var(--hud-accent);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.seasonButtonActive:hover {
+  background: var(--hud-accent);
+}
+
+.controlsGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iconToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hud-border);
+  background: rgba(255, 255, 255, 0.48);
+  color: var(--hud-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.iconToggle:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+.iconToggleActive {
+  background: var(--hud-accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.iconToggleActive:hover {
+  background: var(--hud-accent);
+  filter: brightness(1.06);
+}
+
+.journeyStrip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-border);
+  box-shadow: 0 6px 18px rgba(24, 18, 22, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+  color: var(--hud-text);
+}
+
+.journeySegment {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.journeyLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--hud-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.journeyLabelActive {
+  color: var(--hud-accent);
+  font-weight: 700;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(128, 120, 120, 0.18);
+  overflow: visible;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--hud-accent);
+  transition: width 0.12s linear, background 1s ease;
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 253, 249, 0.72);
+  border: 1.8px solid rgba(110, 96, 92, 0.35);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.markerVisited {
+  background: #ffe08a;
+  border-color: var(--hud-accent);
+  box-shadow: 0 0 8px rgba(255, 208, 96, 0.9);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.activityPill {
+  align-self: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(24, 18, 22, 0.1);
+  animation: fadeSlide 0.35s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hudContainer {
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: calc(100vw - 16px);
+    align-items: center;
+  }
+
+  .hudHidden {
+    transform: translateX(-50%) translateY(-140%);
+  }
+
+  .topBar {
+    border-radius: 18px;
+    padding: 6px 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .brandGroup {
+    display: none;
+  }
+
+  .controlsGroup {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .seasonButton {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+  }
+
+  .iconToggle {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 0.68rem;
+  }
+}
